@@ -71,6 +71,11 @@ def main() -> None:
     stats_raw = (ASSETS / "stats.svg").read_text(encoding="utf-8")
     about_raw = (ASSETS / "about.svg").read_text(encoding="utf-8")
 
+    ml_path = DATA / "ml_lit_repos.json"
+    if ml_path.exists():
+        for mr in json.loads(ml_path.read_text()):
+            if not mr.get("fork") and mr["name"] not in about_raw:
+                fail(f"about.svg missing ML-LIT repo {mr['full_name']}")
     for r in repos[:4]:
         if r["name"] not in about_raw:
             fail(f"about.svg missing repo {r['name']}")
