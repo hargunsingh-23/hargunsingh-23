@@ -15,5 +15,12 @@
   },
   "vishanti-ledger": {
     "Python": 7253
+  },
+  "ML-LIT/crop_yield": {
+    "Jupyter Notebook": 351364
+  },
+  "ML-LIT/doc-manager-smart": {
+    "Jupyter Notebook": 130432,
+    "Python": 89516
   }
 }

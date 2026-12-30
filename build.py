@@ -148,58 +148,45 @@ def _auto_cutout_from_photo(img: Image.Image) -> Image.Image:
 
 
 def load_clean_portrait() -> Image.Image:
-    seed_cutout = ROOT / "portrait_cutout_seed.png"
+    """Load me.jpg verbatim as-is (EXIF-transposed, NO cropping, NO background removal)."""
     photo_path = ROOT / "me.jpg"
-    if seed_cutout.exists():
-        rgba = Image.open(seed_cutout).convert("RGBA")
-        arr = np.asarray(rgba, dtype=np.uint8).copy()
-        clean = _cleanup_mask_np(arr[:, :, 3])
-        arr[:, :, 3] = np.clip(clean * 255.0, 0, 255).astype(np.uint8)
-        cleaned = Image.fromarray(arr, mode="RGBA")
-    elif photo_path.exists():
-        cleaned = _auto_cutout_from_photo(Image.open(photo_path))
-    else:
-        raise FileNotFoundError("Missing me.jpg or portrait_cutout_seed.png in project root.")
-
-    bbox = cleaned.getbbox()
-    if bbox:
-        pad = 6
-        x0, y0, x1, y1 = bbox
-        cleaned = cleaned.crop((max(0, x0 - pad), max(0, y0 - pad), min(cleaned.width, x1 + pad), min(cleaned.height, y1 + pad)))
-    return cleaned
+    if not photo_path.exists():
+        raise FileNotFoundError("Missing me.jpg in project root.")
+    return ImageOps.exif_transpose(Image.open(photo_path)).convert("RGBA")
 
 
 def build_portrait_assets(assets_dir: Path) -> dict[str, Any]:
-    """Generate RGBA hex-dot portrait WebP, tight face crop WebP, and ~6,500 intro dots JSON."""
+    """Generate full uncropped B&W RGBA hex-dot portrait WebP, uncropped ID photo WebP, and flying intro dots JSON."""
     assets_dir.mkdir(parents=True, exist_ok=True)
-    cutout = load_clean_portrait()
+    full_img = load_clean_portrait()
 
-    # 1) Save tight black-and-white face crop for swinging ID card
-    cw, ch = cutout.size
-    face_box = (int(cw * 0.25), int(ch * 0.04), int(cw * 0.78), int(ch * 0.56))
-    face_crop = cutout.crop(face_box).resize((180, 180), Image.Resampling.LANCZOS)
-    f_arr = np.asarray(face_crop, dtype=np.float32)
+    # 1) Save full UNCROPPED black-and-white photo for the swinging ID card
+    iw, ih = full_img.size
+    id_h = 180
+    id_w = max(1, int(round(iw * id_h / ih)))
+    id_resized = full_img.resize((id_w, id_h), Image.Resampling.LANCZOS)
+    f_arr = np.asarray(id_resized, dtype=np.float32)
     f_lum = 0.299 * f_arr[:, :, 0] + 0.587 * f_arr[:, :, 1] + 0.114 * f_arr[:, :, 2]
-    f_bw = np.clip((f_lum - 12.0) * 1.08 + 10.0, 0, 255)
+    f_bw = np.clip((f_lum - 10.0) * 1.06 + 8.0, 0, 255)
     f_arr[:, :, 0] = f_bw
     f_arr[:, :, 1] = f_bw
     f_arr[:, :, 2] = f_bw
     face_bw = Image.fromarray(f_arr.astype(np.uint8), mode="RGBA")
-    bg_face = Image.new("RGBA", (180, 180), (20, 18, 26, 255))
+    bg_face = Image.new("RGBA", (id_w, id_h), (20, 18, 26, 255))
     bg_face.alpha_composite(face_bw)
     face_webp_path = assets_dir / "face-crop.webp"
     bg_face.save(face_webp_path, format="WEBP", quality=88, method=6)
 
-    # 2) Build RGBA black-and-white hex-dot portrait with crisp silver bloom & rim glow
+    # 2) Build full UNCROPPED black-and-white hex-dot portrait with crisp silver bloom & rounded corners
     target_h = 440
-    target_w = int(round(cutout.width * target_h / cutout.height))
-    small = cutout.resize((target_w, target_h), Image.Resampling.LANCZOS)
+    target_w = int(round(iw * target_h / ih))
+    small = full_img.resize((target_w, target_h), Image.Resampling.LANCZOS)
     arr = np.asarray(small, dtype=np.float32)
 
     dot_canvas = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(dot_canvas)
 
-    step = 4.3
+    step = 4.2
     row_step = step * 0.866
     y = 2.0
     row = 0
@@ -208,43 +195,39 @@ def build_portrait_assets(assets_dir: Path) -> dict[str, Any]:
         x = 2.0 + x_off
         while x < target_w - 1:
             ix, iy = int(min(target_w - 1, x)), int(min(target_h - 1, y))
-            r, g, b, a = arr[iy, ix]
-            if a > 40:
-                af = a / 255.0
-                lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
-                # Crisp monochrome silver-white tone mapping
-                gray = int(np.clip((lum ** 0.82) * 238.0 + 17.0, 0, 255))
-                rad = max(1.05, min(2.05, 1.0 + lum * 0.95))
-                bottom_fade = min(1.0, max(0.0, (target_h - y) / (target_h * 0.14)))
-                alpha_byte = int(min(255, af * (175 + lum * 80) * bottom_fade))
-                if alpha_byte > 10:
-                    col = (gray, gray, gray, alpha_byte)
-                    draw.ellipse((x - rad, y - rad, x + rad, y + rad), fill=col)
+            r, g, b, _a = arr[iy, ix]
+            lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
+            gray = int(np.clip((lum ** 0.85) * 236.0 + 16.0, 0, 255))
+            rad = max(1.05, min(2.02, 1.0 + lum * 0.95))
+            alpha_byte = int(min(255, 165 + lum * 90))
+            col = (gray, gray, gray, alpha_byte)
+            draw.ellipse((x - rad, y - rad, x + rad, y + rad), fill=col)
             x += step
         y += row_step
         row += 1
 
-    # Add soft monochrome white-silver bloom & rim glow
-    alpha_mask = dot_canvas.split()[3]
-    rim = Image.new("RGBA", (target_w, target_h), (235, 235, 240, 0))
-    rim.putalpha(alpha_mask.filter(ImageFilter.GaussianBlur(radius=11)).point(lambda v: int(v * 0.48)))
-    bloom = dot_canvas.filter(ImageFilter.GaussianBlur(radius=3.8))
+    # Soft rounded rectangle mask so corners feel dreamy without cropping subject
+    corner_mask = Image.new("L", (target_w, target_h), 0)
+    ImageDraw.Draw(corner_mask).rounded_rectangle((0, 0, target_w - 1, target_h - 1), radius=16, fill=255)
+    masked_dots = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 0))
+    masked_dots.paste(dot_canvas, (0, 0), corner_mask)
 
+    # Soft silver bloom & subtle lavender rim glow
+    bloom = masked_dots.filter(ImageFilter.GaussianBlur(radius=3.2))
     final_portrait = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 0))
-    final_portrait.alpha_composite(rim)
     final_portrait.alpha_composite(bloom)
-    final_portrait.alpha_composite(dot_canvas)
+    final_portrait.alpha_composite(masked_dots)
 
     portrait_webp_path = assets_dir / "portrait-dots.webp"
     final_portrait.save(portrait_webp_path, format="WEBP", quality=88, method=6)
 
-    # 3) Generate coarser monochrome intro dots (placed in Hero SVG coords: portrait right side)
-    hero_ph = 442
+    # 3) Generate ~5,500 coarser monochrome intro dots across the full uncropped photo
+    hero_ph = 436
     hero_pw = int(round(target_w * hero_ph / target_h))
-    hero_left = 1000 - hero_pw - 26
-    hero_top = 480 - hero_ph
+    hero_left = 1000 - hero_pw - 38
+    hero_top = (480 - hero_ph) // 2
 
-    intro_step = 4.95
+    intro_step = 4.6
     intro_dots: list[list[Any]] = []
     iy_f = 2.0
     r_idx = 0
@@ -253,32 +236,29 @@ def build_portrait_assets(assets_dir: Path) -> dict[str, Any]:
         ix_f = 2.0 + x_off
         while ix_f < target_w - 2:
             px, py = int(min(target_w - 1, ix_f)), int(min(target_h - 1, iy_f))
-            r, g, b, a = arr[py, px]
-            if a > 90:
-                lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
-                gray = int(np.clip((lum ** 0.82) * 238.0 + 17.0, 0, 255))
-                hx = f"#{gray:02x}{gray:02x}{gray:02x}"
-                cx = round(hero_left + ix_f * (hero_pw / target_w), 1)
-                cy = round(hero_top + iy_f * (hero_ph / target_h), 1)
-                rad = round(float(1.15 + lum * 1.15), 2)
-                intro_dots.append([float(cx), float(cy), float(rad), hx])
+            r, g, b, _a = arr[py, px]
+            lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
+            gray = int(np.clip((lum ** 0.85) * 236.0 + 16.0, 0, 255))
+            hx = f"#{gray:02x}{gray:02x}{gray:02x}"
+            cx = round(hero_left + ix_f * (hero_pw / target_w), 1)
+            cy = round(hero_top + iy_f * (hero_ph / target_h), 1)
+            rad = round(float(1.15 + lum * 1.1), 2)
+            intro_dots.append([float(cx), float(cy), float(rad), hx])
             ix_f += intro_step
         iy_f += intro_step * 0.866
         r_idx += 1
 
-    # Ensure strictly 6,000–9,000 range if photo is dense/sparse
     if len(intro_dots) < 3500:
-        # Densify with gentle offsets
         extra: list[list[Any]] = []
         rng_d = random.Random(7)
         for d in intro_dots:
-            extra.append([round(d[0] + rng_d.uniform(-2.0, 2.0), 1), round(d[1] + rng_d.uniform(-2.0, 2.0), 1), round(max(1.0, d[2] * 0.82), 2), d[3]])
-            if len(intro_dots) + len(extra) >= 6200:
+            extra.append([round(d[0] + rng_d.uniform(-1.8, 1.8), 1), round(d[1] + rng_d.uniform(-1.8, 1.8), 1), round(max(1.0, d[2] * 0.82), 2), d[3]])
+            if len(intro_dots) + len(extra) >= 5800:
                 break
         intro_dots.extend(extra)
     elif len(intro_dots) > 8800:
-        stride = len(intro_dots) / 7600.0
-        intro_dots = [intro_dots[int(i * stride)] for i in range(7600)]
+        stride = len(intro_dots) / 7200.0
+        intro_dots = [intro_dots[int(i * stride)] for i in range(7200)]
 
     (assets_dir / "intro_dots.json").write_text(json.dumps(intro_dots, separators=(",", ":")))
 
@@ -317,10 +297,14 @@ def _http_json(url: str, token: str | None = None, payload: dict[str, Any] | Non
         return json.loads(resp.read().decode("utf-8"))
 
 
+EXTRA_ORGS = ["ML-LIT"]
+
+
 def fetch_or_load_github_data(username: str, refresh: bool = False) -> dict[str, Any]:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     user_p = DATA_DIR / "user.json"
     repos_p = DATA_DIR / "repos.json"
+    ml_repos_p = DATA_DIR / "ml_lit_repos.json"
     langs_p = DATA_DIR / "languages.json"
     gql_p = DATA_DIR / "graphql.json"
 
@@ -328,13 +312,21 @@ def fetch_or_load_github_data(username: str, refresh: bool = False) -> dict[str,
         token = _gh_token()
         user = _http_json(f"https://api.github.com/users/{username}", token)
         repos = _http_json(f"https://api.github.com/users/{username}/repos?per_page=100&type=owner", token)
+        org_repos: list[dict[str, Any]] = []
+        for org in EXTRA_ORGS:
+            try:
+                fetched = _http_json(f"https://api.github.com/orgs/{org}/repos?per_page=100&type=all", token)
+                org_repos.extend(r for r in fetched if not r.get("fork") and not r.get("private"))
+            except Exception:
+                pass
         langs: dict[str, dict[str, int]] = {}
-        for r in repos:
+        for r in [*repos, *org_repos]:
             if not r.get("fork"):
+                key = r.get("full_name") or r["name"]
                 try:
-                    langs[r["name"]] = _http_json(r["languages_url"], token)
+                    langs[key] = _http_json(r["languages_url"], token)
                 except Exception:
-                    langs[r["name"]] = {}
+                    langs[key] = {}
         gql_data: dict[str, Any] = {}
         if token:
             query = {
@@ -350,22 +342,41 @@ def fetch_or_load_github_data(username: str, refresh: bool = False) -> dict[str,
                 gql_data = {}
         user_p.write_text(json.dumps(user, indent=2))
         repos_p.write_text(json.dumps(repos, indent=2))
+        ml_repos_p.write_text(json.dumps(org_repos, indent=2))
         langs_p.write_text(json.dumps(langs, indent=2))
         if gql_data:
             gql_p.write_text(json.dumps(gql_data, indent=2))
 
     user = json.loads(user_p.read_text())
     all_repos = json.loads(repos_p.read_text())
+    ml_repos = json.loads(ml_repos_p.read_text()) if ml_repos_p.exists() else []
     langs = json.loads(langs_p.read_text()) if langs_p.exists() else {}
     gql = json.loads(gql_p.read_text()) if gql_p.exists() else {}
 
-    own_repos = [r for r in all_repos if not r.get("fork")]
+    # Personal public non-fork repos (keep stats strictly honest to personal account)
+    own_repos = [r for r in all_repos if not r.get("fork") and not r.get("private")]
     own_repos.sort(key=lambda r: (r.get("stargazers_count", 0), r.get("pushed_at", "")), reverse=True)
 
-    # Aggregate language bytes across all public non-fork repos
+    # Personal showcase excludes the special profile README repo itself
+    personal_showcase = [r for r in own_repos if r.get("name", "").lower() != username.lower()]
+    org_showcase = [r for r in ml_repos if not r.get("fork") and not r.get("private")]
+    org_showcase.sort(key=lambda r: (r.get("stargazers_count", 0), r.get("pushed_at", "")), reverse=True)
+
+    # Featured cards: ML-LIT org repos + top 4 personal repos (deduped by full_name)
+    seen_full: set[str] = set()
+    featured_repos: list[dict[str, Any]] = []
+    for r in [*org_showcase, *personal_showcase[:4]]:
+        full = r.get("full_name") or f"{username}/{r.get('name', '')}"
+        if full not in seen_full:
+            seen_full.add(full)
+            featured_repos.append(r)
+
+    # Aggregate language bytes across personal public non-fork repos
     lang_totals: dict[str, int] = {}
     for repo in own_repos:
-        for lang_name, n_bytes in langs.get(repo["name"], {}).items():
+        full = repo.get("full_name") or repo["name"]
+        repo_langs = langs.get(full) or langs.get(repo["name"], {})
+        for lang_name, n_bytes in repo_langs.items():
             lang_totals[lang_name] = lang_totals.get(lang_name, 0) + int(n_bytes)
 
     # Contribution calendar (GraphQL) or empty 30-day REST fallback
@@ -392,7 +403,7 @@ def fetch_or_load_github_data(username: str, refresh: bool = False) -> dict[str,
     return {
         "user": user,
         "repos": own_repos,
-        "top_repos": own_repos[:4],
+        "top_repos": featured_repos,
         "lang_totals": lang_totals,
         "total_stars": total_stars,
         "total_forks": total_forks,
@@ -648,7 +659,11 @@ def generate_divider_svg() -> str:
 
 
 def generate_about_svg(portrait: dict[str, Any], data: dict[str, Any], name: str, role: str, extra: str) -> str:
-    w, h = 1000, 540
+    top = data["top_repos"]
+    w = 1000
+    card_h = 102
+    card_gap = 14
+    h = max(540, 48 + len(top) * (card_h + card_gap) + 28)
     uid = "about"
     role_lines = wrap_text(role, 31, max_lines=2)
     extra_disp = extra if len(extra) <= 44 else extra[:41].rstrip() + "…"
@@ -669,16 +684,23 @@ def generate_about_svg(portrait: dict[str, Any], data: dict[str, Any], name: str
         barcode.append(f'<rect x="{bx}" y="424" width="{bw}" height="24" rx="0.5" fill="{THEME["light"]}" fill-opacity="{rng_b.uniform(0.45,0.88):.2f}"/>')
         bx += bw + rng_b.choice([2, 3, 4])
 
-    # Top 4 public non-fork repos
+    # Featured project cards (ML-LIT org repos + top personal repos)
     repo_cards: list[str] = []
-    top = data["top_repos"]
-    lang_colors = {"Python": THEME["chart1"], "TypeScript": THEME["chart3"], "Dart": THEME["chart2"], "JavaScript": THEME["chart2"]}
+    lang_colors = {
+        "Python": THEME["chart1"],
+        "TypeScript": THEME["chart3"],
+        "Dart": THEME["chart2"],
+        "JavaScript": THEME["chart2"],
+        "Jupyter Notebook": THEME["chart2"],
+    }
 
     for idx, repo in enumerate(top):
-        ry = 48 + idx * 116
-        rname = repo.get("name", "repo")
+        ry = 48 + idx * (card_h + card_gap)
+        owner = (repo.get("owner") or {}).get("login", "")
+        is_org = owner.lower() == "ml-lit"
+        rname = repo.get("full_name") if is_org else repo.get("name", "repo")
         rdesc_raw = (repo.get("description") or "No description provided.").strip()
-        rdesc_lines = wrap_text(rdesc_raw, 62, max_lines=2)
+        rdesc_lines = wrap_text(rdesc_raw, 64, max_lines=2)
         rlang = repo.get("language") or "Code"
         lcol = lang_colors.get(rlang, THEME["primary"])
         stars = int(repo.get("stargazers_count", 0))
@@ -690,18 +712,25 @@ def generate_about_svg(portrait: dict[str, Any], data: dict[str, Any], name: str
             f'font-size="12" fill="{THEME["muted"]}">{esc(line)}</text>'
             for li, line in enumerate(rdesc_lines)
         )
+        org_pill = (
+            f'<rect x="728" y="{ry + 15}" width="72" height="17" rx="4" fill="{THEME["chart3"]}" fill-opacity="0.16" stroke="{THEME["chart3"]}" stroke-opacity="0.55" stroke-width="0.9"/>'
+            f'<text x="764" y="{ry + 27}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="{THEME["light"]}">ML-LIT ORG</text>'
+            if is_org
+            else ""
+        )
         repo_cards.append(f"""
-        <g class="rcard" style="animation-delay:{0.18 + idx * 0.12:.2f}s">
-          <rect x="336" y="{ry}" width="626" height="102" rx="14" fill="{THEME['card']}" fill-opacity="0.82" stroke="{THEME['card_border']}" stroke-width="1"/>
+        <g class="rcard" style="animation-delay:{0.18 + idx * 0.10:.2f}s">
+          <rect x="336" y="{ry}" width="626" height="{card_h}" rx="14" fill="{THEME['card']}" fill-opacity="0.82" stroke="{THEME['primary'] if is_org else THEME['card_border']}" stroke-opacity="{0.65 if is_org else 1}" stroke-width="1"/>
           <rect x="352" y="{ry + 16}" width="10" height="14" rx="2" fill="none" stroke="{THEME['primary']}" stroke-width="1.4"/>
           <line x1="355" y1="{ry + 21}" x2="359" y2="{ry + 21}" stroke="{THEME['primary']}" stroke-width="1.2"/>
-          <text x="370" y="{ry + 28}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="{THEME['text']}">{esc(rname)}</text>
+          <text x="370" y="{ry + 28}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="{THEME['text']}">{esc(rname)}</text>
+          {org_pill}
           <text x="942" y="{ry + 27}" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="{THEME['subtle']}">Updated {esc(updated)}</text>
           {desc_svg}
           <circle cx="371" cy="{ry + 85}" r="4" fill="{lcol}"/>
           <text x="382" y="{ry + 89}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="{THEME['light']}">{esc(rlang)}</text>
-          <text x="505" y="{ry + 89}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="{THEME['muted']}">★ {stars}</text>
-          <text x="565" y="{ry + 89}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="{THEME['muted']}">⑂ {forks}</text>
+          <text x="530" y="{ry + 89}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="{THEME['muted']}">★ {stars}</text>
+          <text x="590" y="{ry + 89}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="{THEME['muted']}">⑂ {forks}</text>
         </g>
         """)
 
@@ -735,23 +764,25 @@ def generate_about_svg(portrait: dict[str, Any], data: dict[str, Any], name: str
     {_dreamy_bg_layers(uid, w, h, 202)}
     <!-- Swinging ID Card on Lanyard -->
     <g class="lanyard">
-      <line x1="128" y1="0" x2="148" y2="96" stroke="{THEME['primary']}" stroke-width="5" stroke-opacity="0.65"/>
-      <line x1="182" y1="0" x2="162" y2="96" stroke="{THEME['aurora2']}" stroke-width="5" stroke-opacity="0.55"/>
-      <rect x="139" y="88" width="32" height="18" rx="5" fill="#2d2150" stroke="{THEME['primary']}" stroke-width="1.2"/>
-      <rect x="38" y="102" width="234" height="378" rx="18" fill="#18102d" fill-opacity="0.94" stroke="{THEME['primary']}" stroke-width="1.3" stroke-opacity="0.65"/>
-      <rect x="128" y="114" width="54" height="7" rx="3.5" fill="{THEME['bg0']}" stroke="{THEME['card_border']}" stroke-width="1"/>
-      <circle cx="155" cy="210" r="68" fill="none" stroke="{THEME['primary']}" stroke-width="2" stroke-opacity="0.7" filter="url(#glow-{uid})"/>
-      <image x="91" y="146" width="128" height="128" href="{portrait['face_data_url']}" clip-path="url(#faceClip)"/>
-      <text x="155" y="308" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="21" font-weight="800" fill="{THEME['text']}">{esc(name if len(name)<=20 else name[:18]+'…')}</text>
-      <text x="155" y="330" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="{THEME['primary']}">@{esc(PROFILE['username'])}</text>
-      <line x1="68" y1="348" x2="242" y2="348" stroke="{THEME['card_border']}" stroke-width="1"/>
-      {role_svg}
-      <text x="155" y="{extra_y}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="{THEME['muted']}">{esc(extra_disp)}</text>
-      {''.join(barcode)}
-      <text x="155" y="464" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="2" fill="{THEME['subtle']}">DEV-ID · MNNIT-30</text>
+      <line x1="128" y1="0" x2="148" y2="156" stroke="{THEME['primary']}" stroke-width="5" stroke-opacity="0.65"/>
+      <line x1="182" y1="0" x2="162" y2="156" stroke="{THEME['aurora2']}" stroke-width="5" stroke-opacity="0.55"/>
+      <g transform="translate(0,60)">
+        <rect x="139" y="88" width="32" height="18" rx="5" fill="#2d2150" stroke="{THEME['primary']}" stroke-width="1.2"/>
+        <rect x="38" y="102" width="234" height="378" rx="18" fill="#18102d" fill-opacity="0.94" stroke="{THEME['primary']}" stroke-width="1.3" stroke-opacity="0.65"/>
+        <rect x="128" y="114" width="54" height="7" rx="3.5" fill="{THEME['bg0']}" stroke="{THEME['card_border']}" stroke-width="1"/>
+        <rect x="91" y="138" width="128" height="142" rx="14" fill="#120c22" stroke="{THEME['primary']}" stroke-width="1.8" stroke-opacity="0.72" filter="url(#glow-{uid})"/>
+        <image x="95" y="142" width="120" height="134" href="{portrait['face_data_url']}" preserveAspectRatio="xMidYMid meet"/>
+        <text x="155" y="308" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="21" font-weight="800" fill="{THEME['text']}">{esc(name if len(name)<=20 else name[:18]+'…')}</text>
+        <text x="155" y="330" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="{THEME['primary']}">@{esc(PROFILE['username'])}</text>
+        <line x1="68" y1="348" x2="242" y2="348" stroke="{THEME['card_border']}" stroke-width="1"/>
+        {role_svg}
+        <text x="155" y="{extra_y}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="{THEME['muted']}">{esc(extra_disp)}</text>
+        {''.join(barcode)}
+        <text x="155" y="464" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="2" fill="{THEME['subtle']}">DEV-ID · MNNIT-30</text>
+      </g>
     </g>
     <!-- Featured Repo Cards -->
-    <text x="336" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2.2" fill="{THEME['primary']}">PUBLIC REPOSITORIES (TOP {len(top)})</text>
+    <text x="336" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2.2" fill="{THEME['primary']}">FEATURED PROJECTS ({len(top)}) · ML-LIT + PERSONAL</text>
     {''.join(repo_cards)}
   </g>
 </svg>
