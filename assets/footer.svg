@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 76" width="1000" height="76" role="img" aria-labelledby="t-foot">
+  <title id="t-foot">Footer — Hargun Singh</title>
+  <defs>
+    <linearGradient id="fg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0e0a19"/>
+      <stop offset="50%" stop-color="#251a40"/>
+      <stop offset="100%" stop-color="#0e0a19"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="76" rx="16" fill="url(#fg)" stroke="#44346b" stroke-width="1"/>
+  <text x="500" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" letter-spacing="2" fill="#ede9fe">HARGUN SINGH · hargunsingh-23</text>
+  <text x="500" y="55" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" fill="#9e8ec7">Auto-updated daily from the GitHub API</text>
+</svg>

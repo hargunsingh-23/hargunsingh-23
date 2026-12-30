@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Automated quality gate for the generated animated GitHub profile README."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+ASSETS = ROOT / "assets"
+DATA = ROOT / "data"
+MAX_BYTES = int(2.5 * 1024 * 1024)
+
+
+def fail(msg: str) -> None:
+    print(f"FAIL: {msg}")
+    sys.exit(1)
+
+
+def main() -> None:
+    svgs = sorted(ASSETS.glob("*.svg"))
+    if not svgs:
+        fail("No SVGs found in assets/")
+
+    for svg in svgs:
+        size = svg.stat().st_size
+        if size >= MAX_BYTES:
+            fail(f"{svg.name} exceeds 2.5 MB ({size} bytes)")
+        raw = svg.read_text(encoding="utf-8")
+        try:
+            ET.fromstring(raw)
+        except ET.ParseError as exc:
+            fail(f"{svg.name} invalid XML: {exc}")
+        if "<animate" in raw.lower():
+            fail(f"{svg.name} contains SMIL <animate> tag")
+        if "<script" in raw.lower():
+            fail(f"{svg.name} contains <script> tag")
+        if "Lorem ipsum" in raw or "TODO" in raw or "YOUR NAME" in raw:
+            fail(f"{svg.name} contains placeholder text")
+        # Check for external URLs (allow standard SVG xmlns only)
+        urls = re.findall(r"https?://[^\s\"'<>)]+", raw)
+        bad_urls = [u for u in urls if u != "http://www.w3.org/2000/svg"]
+        if bad_urls:
+            fail(f"{svg.name} contains external URL(s): {bad_urls}")
+        print(f"OK  {svg.name:20s} {size/1024:7.1f} KB  XML+clean")
+
+    # Hero checks
+    hero_raw = (ASSETS / "hero.svg").read_text(encoding="utf-8")
+    intro_circles = len(re.findall(r'<circle class="idot"', hero_raw))
+    if intro_circles < 3000:
+        fail(f"hero.svg has only {intro_circles} intro circles (need >= 3000)")
+    name_tspans = re.findall(r'<text[^>]*fill="url\(#nameGrad\)"[^>]*>(.*?)</text>', hero_raw, re.S)
+    if not name_tspans:
+        fail("Could not find name <text> in hero.svg")
+    span_count = len(re.findall(r"<tspan\b", name_tspans[0]))
+    if span_count != len("Hargun Singh"):
+        fail(f"hero.svg name tspan count {span_count} != {len('Hargun Singh')}")
+    print(f"OK  hero.svg checks      intro_circles={intro_circles} name_tspans={span_count}")
+
+    # Data accuracy checks
+    user = json.loads((DATA / "user.json").read_text())
+    repos = [r for r in json.loads((DATA / "repos.json").read_text()) if not r.get("fork")]
+    gql = json.loads((DATA / "graphql.json").read_text())
+    total_stars = sum(int(r.get("stargazers_count", 0)) for r in repos)
+    total_forks = sum(int(r.get("forks_count", 0)) for r in repos)
+    total_contribs = int(
+        gql.get("data", {}).get("user", {}).get("contributionsCollection", {}).get("contributionCalendar", {}).get("totalContributions", 0)
+    )
+    stats_raw = (ASSETS / "stats.svg").read_text(encoding="utf-8")
+    about_raw = (ASSETS / "about.svg").read_text(encoding="utf-8")
+
+    for r in repos[:4]:
+        if r["name"] not in about_raw:
+            fail(f"about.svg missing repo {r['name']}")
+    for expected in (str(total_stars), str(total_forks), str(user["followers"]), str(total_contribs), str(len(repos))):
+        if f">{expected}</text>" not in stats_raw:
+            fail(f"stats.svg missing exact stat value {expected}")
+    print(
+        f"OK  data accuracy        stars={total_stars} forks={total_forks} "
+        f"followers={user['followers']} contribs={total_contribs} repos={len(repos)}"
+    )
+
+    # README image existence check
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    imgs = re.findall(r'<img\s+[^>]*src="([^"]+)"', readme)
+    if not imgs:
+        fail("README.md has no <img> tags")
+    for src in imgs:
+        p = ROOT / src
+        if not p.exists():
+            fail(f"README.md references missing image: {src}")
+    print(f"OK  README.md images     {len(imgs)}/{len(imgs)} exist")
+    print("ALL_CHECKS_PASSED")
+
+
+if __name__ == "__main__":
+    main()

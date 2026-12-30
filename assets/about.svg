@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" role="img" aria-labelledby="t-about">
+  <title id="t-about">About Hargun Singh and Featured GitHub Repositories</title>
+  <defs>
+    
+    <linearGradient id="bg-about" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e0a19"/>
+      <stop offset="52%" stop-color="#19112c"/>
+      <stop offset="100%" stop-color="#251a40"/>
+    </linearGradient>
+    <radialGradient id="aur1-about" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aur2-about" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d8b4fe" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d8b4fe" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aur3-about" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dotgrid-about" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="#c4b5fd" fill-opacity="0.10"/>
+    </pattern>
+    <filter id="glow-about" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    
+    <clipPath id="cardClip-about"><rect width="1000" height="540" rx="20"/></clipPath>
+    <clipPath id="faceClip"><circle cx="155" cy="210" r="64"/></clipPath>
+    <style>
+      @keyframes twinkle { 0%,100%{opacity:0.2} 50%{opacity:0.9} }
+      @keyframes driftA { 0%,100%{transform:translate(0,0)} 50%{transform:translate(28px,18px)} }
+      @keyframes driftB { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-26px,-18px)} }
+      @keyframes driftC { 0%,100%{transform:translate(0,0)} 50%{transform:translate(16px,22px)} }
+      @keyframes swing {
+        0%,100% { transform: rotate(-2.2deg); }
+        50%     { transform: rotate(2.2deg); }
+      }
+      @keyframes cardRise {
+        from { opacity: 0; transform: translateY(14px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      .aur-a { animation: driftA 12s ease-in-out infinite; }
+      .aur-b { animation: driftB 14s ease-in-out infinite; }
+      .aur-c { animation: driftC 10s ease-in-out infinite; }
+      .lanyard { transform-origin: 155px 0px; animation: swing 5.2s ease-in-out infinite; }
+      .rcard { opacity: 0; animation: cardRise 0.6s ease-out forwards; }
+    </style>
+  </defs>
+  <g clip-path="url(#cardClip-about)">
+    
+    <rect width="1000" height="540" rx="20" fill="url(#bg-about)"/>
+    <rect width="1000" height="540" rx="20" fill="url(#dotgrid-about)"/>
+    <ellipse class="aur-a" cx="220" cy="151" rx="320" ry="280" fill="url(#aur1-about)"/>
+    <ellipse class="aur-b" cx="780" cy="367" rx="360" ry="291" fill="url(#aur2-about)"/>
+    <ellipse class="aur-c" cx="550" cy="86" rx="280" ry="205" fill="url(#aur3-about)"/>
+    <circle class="bokeh b0" cx="822" cy="227" r="38" fill="#c4b5fd" fill-opacity="0.045"/><circle class="bokeh b1" cx="520" cy="239" r="24" fill="#d8b4fe" fill-opacity="0.045"/><circle class="bokeh b2" cx="240" cy="376" r="30" fill="#c4b5fd" fill-opacity="0.045"/><circle class="bokeh b0" cx="97" cy="249" r="32" fill="#d8b4fe" fill-opacity="0.045"/><circle class="bokeh b1" cx="911" cy="261" r="19" fill="#c4b5fd" fill-opacity="0.045"/><circle class="bokeh b2" cx="960" cy="300" r="28" fill="#d8b4fe" fill-opacity="0.045"/><circle class="bokeh b0" cx="246" cy="151" r="33" fill="#c4b5fd" fill-opacity="0.045"/>
+    <circle cx="668" cy="330" r="1.9" fill="#ede9fe" style="animation:twinkle 4.27s ease-in-out 0.58s infinite"/><circle cx="435" cy="185" r="1.5" fill="#ede9fe" style="animation:twinkle 3.71s ease-in-out 2.24s infinite"/><circle cx="872" cy="380" r="1.8" fill="#ede9fe" style="animation:twinkle 3.96s ease-in-out 2.26s infinite"/><circle cx="481" cy="259" r="2.0" fill="#ede9fe" style="animation:twinkle 3.88s ease-in-out 2.9s infinite"/><circle cx="976" cy="477" r="1.1" fill="#ede9fe" style="animation:twinkle 4.23s ease-in-out 0.3s infinite"/><circle cx="413" cy="151" r="0.9" fill="#ede9fe" style="animation:twinkle 3.15s ease-in-out 0.61s infinite"/><circle cx="390" cy="83" r="2.0" fill="#ede9fe" style="animation:twinkle 4.39s ease-in-out 1.96s infinite"/><circle cx="470" cy="521" r="1.2" fill="#ede9fe" style="animation:twinkle 4.93s ease-in-out 1.05s infinite"/><circle cx="329" cy="167" r="1.3" fill="#ede9fe" style="animation:twinkle 3.8s ease-in-out 2.3s infinite"/><circle cx="381" cy="411" r="1.0" fill="#ede9fe" style="animation:twinkle 3.11s ease-in-out 1.15s infinite"/><circle cx="557" cy="408" r="1.6" fill="#ede9fe" style="animation:twinkle 3.51s ease-in-out 0.47s infinite"/><circle cx="593" cy="467" r="1.4" fill="#ede9fe" style="animation:twinkle 3.5s ease-in-out 2.92s infinite"/><circle cx="625" cy="184" r="0.9" fill="#ede9fe" style="animation:twinkle 5.09s ease-in-out 2.91s infinite"/><circle cx="423" cy="309" r="2.2" fill="#ede9fe" style="animation:twinkle 2.87s ease-in-out 2.76s infinite"/><circle cx="196" cy="146" r="2.0" fill="#ede9fe" style="animation:twinkle 4.36s ease-in-out 2.88s infinite"/><circle cx="333" cy="352" r="1.7" fill="#ede9fe" style="animation:twinkle 4.91s ease-in-out 1.68s infinite"/><circle cx="704" cy="303" r="1.5" fill="#ede9fe" style="animation:twinkle 3.74s ease-in-out 2.63s infinite"/><circle cx="200" cy="195" r="1.8" fill="#ede9fe" style="animation:twinkle 3.76s ease-in-out 2.24s infinite"/>
+    <rect x="0.75" y="0.75" width="998.5" height="538.5" rx="19.5" fill="none" stroke="#44346b" stroke-width="1.2" stroke-opacity="0.75"/>
+    
+    <!-- Swinging ID Card on Lanyard -->
+    <g class="lanyard">
+      <line x1="128" y1="0" x2="148" y2="96" stroke="#c4b5fd" stroke-width="5" stroke-opacity="0.65"/>
+      <line x1="182" y1="0" x2="162" y2="96" stroke="#d8b4fe" stroke-width="5" stroke-opacity="0.55"/>
+      <rect x="139" y="88" width="32" height="18" rx="5" fill="#2d2150" stroke="#c4b5fd" stroke-width="1.2"/>
+      <rect x="38" y="102" width="234" height="378" rx="18" fill="#18102d" fill-opacity="0.94" stroke="#c4b5fd" stroke-width="1.3" stroke-opacity="0.65"/>
+      <rect x="128" y="114" width="54" height="7" rx="3.5" fill="#0e0a19" stroke="#44346b" stroke-width="1"/>
+      <circle cx="155" cy="210" r="68" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-opacity="0.7" filter="url(#glow-about)"/>
+      <image x="91" y="146" width="128" height="128" href="data:image/webp;base64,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" clip-path="url(#faceClip)"/>
+      <text x="155" y="308" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="21" font-weight="800" fill="#f5f3ff">Hargun Singh</text>
+      <text x="155" y="330" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#c4b5fd">@hargunsingh-23</text>
+      <line x1="68" y1="348" x2="242" y2="348" stroke="#44346b" stroke-width="1"/>
+      <text x="155" y="368" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="10.8" fill="#ede9fe">B.Tech CSE Student · ML &amp;</text><text x="155" y="382" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="10.8" fill="#ede9fe">Software Developer</text>
+      <text x="155" y="402" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#b3a5d6">MNNIT Allahabad &#x27;30 · 1st Sem CGPA: 9.29</text>
+      <rect x="64" y="424" width="3" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.83"/><rect x="69" y="424" width="2" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.70"/><rect x="74" y="424" width="3" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.68"/><rect x="79" y="424" width="5" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.53"/><rect x="87" y="424" width="2" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.55"/><rect x="92" y="424" width="2" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.50"/><rect x="98" y="424" width="3" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.63"/><rect x="105" y="424" width="5" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.77"/><rect x="113" y="424" width="2" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.54"/><rect x="117" y="424" width="5" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.61"/><rect x="124" y="424" width="5" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.54"/><rect x="133" y="424" width="3" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.69"/><rect x="139" y="424" width="5" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.57"/><rect x="147" y="424" width="5" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.49"/><rect x="155" y="424" width="2" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.76"/><rect x="161" y="424" width="3" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.74"/><rect x="166" y="424" width="2" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.79"/><rect x="172" y="424" width="3" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.74"/><rect x="179" y="424" width="2" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.70"/><rect x="183" y="424" width="2" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.63"/><rect x="189" y="424" width="3" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.85"/><rect x="195" y="424" width="5" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.59"/><rect x="203" y="424" width="3" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.68"/><rect x="209" y="424" width="5" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.54"/><rect x="216" y="424" width="2" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.72"/><rect x="220" y="424" width="5" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.79"/><rect x="228" y="424" width="2" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.59"/><rect x="232" y="424" width="5" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.70"/><rect x="240" y="424" width="2" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.64"/><rect x="244" y="424" width="2" height="24" rx="0.5" fill="#ede9fe" fill-opacity="0.72"/>
+      <text x="155" y="464" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="2" fill="#9e8ec7">DEV-ID · MNNIT-30</text>
+    </g>
+    <!-- Featured Repo Cards -->
+    <text x="336" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2.2" fill="#c4b5fd">PUBLIC REPOSITORIES (TOP 4)</text>
+    
+        <g class="rcard" style="animation-delay:0.18s">
+          <rect x="336" y="48" width="626" height="102" rx="14" fill="#1b1331" fill-opacity="0.82" stroke="#44346b" stroke-width="1"/>
+          <rect x="352" y="64" width="10" height="14" rx="2" fill="none" stroke="#c4b5fd" stroke-width="1.4"/>
+          <line x1="355" y1="69" x2="359" y2="69" stroke="#c4b5fd" stroke-width="1.2"/>
+          <text x="370" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#f5f3ff">drone-show-studio</text>
+          <text x="942" y="75" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9e8ec7">Updated 2026-12-30</text>
+          <text x="366" y="98" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">Full-stack Drone Show Studio with Three.js InstancedMesh 3D</text><text x="366" y="114" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">quadcopters, GSAP ScrollTrigger DS hero, Attack/Lock-On…</text>
+          <circle cx="371" cy="133" r="4" fill="#c4b5fd"/>
+          <text x="382" y="137" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#ede9fe">TypeScript</text>
+          <text x="505" y="137" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">★ 0</text>
+          <text x="565" y="137" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">⑂ 0</text>
+        </g>
+        
+        <g class="rcard" style="animation-delay:0.30s">
+          <rect x="336" y="164" width="626" height="102" rx="14" fill="#1b1331" fill-opacity="0.82" stroke="#44346b" stroke-width="1"/>
+          <rect x="352" y="180" width="10" height="14" rx="2" fill="none" stroke="#c4b5fd" stroke-width="1.4"/>
+          <line x1="355" y1="185" x2="359" y2="185" stroke="#c4b5fd" stroke-width="1.2"/>
+          <text x="370" y="192" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#f5f3ff">astrolabe</text>
+          <text x="942" y="191" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9e8ec7">Updated 2026-10-29</text>
+          <text x="366" y="214" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">Offline Android sensor monitor and tool suite built with</text><text x="366" y="230" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">Flutter.</text>
+          <circle cx="371" cy="249" r="4" fill="#fcd34d"/>
+          <text x="382" y="253" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#ede9fe">Dart</text>
+          <text x="505" y="253" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">★ 0</text>
+          <text x="565" y="253" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">⑂ 0</text>
+        </g>
+        
+        <g class="rcard" style="animation-delay:0.42s">
+          <rect x="336" y="280" width="626" height="102" rx="14" fill="#1b1331" fill-opacity="0.82" stroke="#44346b" stroke-width="1"/>
+          <rect x="352" y="296" width="10" height="14" rx="2" fill="none" stroke="#c4b5fd" stroke-width="1.4"/>
+          <line x1="355" y1="301" x2="359" y2="301" stroke="#c4b5fd" stroke-width="1.2"/>
+          <text x="370" y="308" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#f5f3ff">Eye-of-Agamotto</text>
+          <text x="942" y="307" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9e8ec7">Updated 2026-10-29</text>
+          <text x="366" y="330" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">Real-time, offline desktop system monitor built with Python,</text><text x="366" y="346" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">PySide6, and pyqtgraph.</text>
+          <circle cx="371" cy="365" r="4" fill="#7dd3fc"/>
+          <text x="382" y="369" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#ede9fe">Python</text>
+          <text x="505" y="369" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">★ 0</text>
+          <text x="565" y="369" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">⑂ 0</text>
+        </g>
+        
+        <g class="rcard" style="animation-delay:0.54s">
+          <rect x="336" y="396" width="626" height="102" rx="14" fill="#1b1331" fill-opacity="0.82" stroke="#44346b" stroke-width="1"/>
+          <rect x="352" y="412" width="10" height="14" rx="2" fill="none" stroke="#c4b5fd" stroke-width="1.4"/>
+          <line x1="355" y1="417" x2="359" y2="417" stroke="#c4b5fd" stroke-width="1.2"/>
+          <text x="370" y="424" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#f5f3ff">vishanti-ledger</text>
+          <text x="942" y="423" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9e8ec7">Updated 2026-10-26</text>
+          <text x="366" y="446" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">Vishanti Ledger is a tamper-evident grievance redressal portal</text><text x="366" y="462" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">where complaints follow a server-enforced lifecycle and eve…</text>
+          <circle cx="371" cy="481" r="4" fill="#7dd3fc"/>
+          <text x="382" y="485" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#ede9fe">Python</text>
+          <text x="505" y="485" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">★ 0</text>
+          <text x="565" y="485" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">⑂ 0</text>
+        </g>
+        
+  </g>
+</svg>
