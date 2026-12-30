@@ -160,22 +160,17 @@ def build_portrait_assets(assets_dir: Path) -> dict[str, Any]:
     assets_dir.mkdir(parents=True, exist_ok=True)
     full_img = load_clean_portrait()
 
-    # 1) Save full UNCROPPED black-and-white photo for the swinging ID card
+    # 1) Save ZOOMED COLOURED head-and-shoulders crop for the swinging ID card
     iw, ih = full_img.size
-    id_h = 180
-    id_w = max(1, int(round(iw * id_h / ih)))
-    id_resized = full_img.resize((id_w, id_h), Image.Resampling.LANCZOS)
-    f_arr = np.asarray(id_resized, dtype=np.float32)
-    f_lum = 0.299 * f_arr[:, :, 0] + 0.587 * f_arr[:, :, 1] + 0.114 * f_arr[:, :, 2]
-    f_bw = np.clip((f_lum - 10.0) * 1.06 + 8.0, 0, 255)
-    f_arr[:, :, 0] = f_bw
-    f_arr[:, :, 1] = f_bw
-    f_arr[:, :, 2] = f_bw
-    face_bw = Image.fromarray(f_arr.astype(np.uint8), mode="RGBA")
-    bg_face = Image.new("RGBA", (id_w, id_h), (20, 18, 26, 255))
-    bg_face.alpha_composite(face_bw)
+    side = int(round(iw * 0.62))
+    cx = int(round(iw * 0.45))
+    y0 = max(0, int(round(ih * 0.24)))
+    x0 = max(0, min(iw - side, cx - side // 2))
+    y1 = min(ih, y0 + side)
+    face_color = full_img.crop((x0, y0, x0 + side, y1)).resize((256, 256), Image.Resampling.LANCZOS)
     face_webp_path = assets_dir / "face-crop.webp"
-    bg_face.save(face_webp_path, format="WEBP", quality=88, method=6)
+    face_color.save(face_webp_path, format="WEBP", quality=92, method=6)
+    bg_face = face_color
 
     # 2) Build full UNCROPPED black-and-white hex-dot portrait with crisp silver bloom & rounded corners
     target_h = 440
@@ -770,8 +765,8 @@ def generate_about_svg(portrait: dict[str, Any], data: dict[str, Any], name: str
         <rect x="139" y="88" width="32" height="18" rx="5" fill="#2d2150" stroke="{THEME['primary']}" stroke-width="1.2"/>
         <rect x="38" y="102" width="234" height="378" rx="18" fill="#18102d" fill-opacity="0.94" stroke="{THEME['primary']}" stroke-width="1.3" stroke-opacity="0.65"/>
         <rect x="128" y="114" width="54" height="7" rx="3.5" fill="{THEME['bg0']}" stroke="{THEME['card_border']}" stroke-width="1"/>
-        <rect x="91" y="138" width="128" height="142" rx="14" fill="#120c22" stroke="{THEME['primary']}" stroke-width="1.8" stroke-opacity="0.72" filter="url(#glow-{uid})"/>
-        <image x="95" y="142" width="120" height="134" href="{portrait['face_data_url']}" preserveAspectRatio="xMidYMid meet"/>
+        <circle cx="155" cy="210" r="68" fill="none" stroke="{THEME['primary']}" stroke-width="2" stroke-opacity="0.78" filter="url(#glow-{uid})"/>
+        <image x="91" y="146" width="128" height="128" href="{portrait['face_data_url']}" clip-path="url(#faceClip)" preserveAspectRatio="xMidYMid slice"/>
         <text x="155" y="308" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="21" font-weight="800" fill="{THEME['text']}">{esc(name if len(name)<=20 else name[:18]+'…')}</text>
         <text x="155" y="330" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="{THEME['primary']}">@{esc(PROFILE['username'])}</text>
         <line x1="68" y1="348" x2="242" y2="348" stroke="{THEME['card_border']}" stroke-width="1"/>
