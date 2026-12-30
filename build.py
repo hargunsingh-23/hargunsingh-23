@@ -174,17 +174,23 @@ def build_portrait_assets(assets_dir: Path) -> dict[str, Any]:
     assets_dir.mkdir(parents=True, exist_ok=True)
     cutout = load_clean_portrait()
 
-    # 1) Save tight face crop for swinging ID card
+    # 1) Save tight black-and-white face crop for swinging ID card
     cw, ch = cutout.size
     face_box = (int(cw * 0.25), int(ch * 0.04), int(cw * 0.78), int(ch * 0.56))
     face_crop = cutout.crop(face_box).resize((180, 180), Image.Resampling.LANCZOS)
-    # Soft lavender backdrop behind headshot
-    bg_face = Image.new("RGBA", (180, 180), (28, 19, 48, 255))
-    bg_face.alpha_composite(face_crop)
+    f_arr = np.asarray(face_crop, dtype=np.float32)
+    f_lum = 0.299 * f_arr[:, :, 0] + 0.587 * f_arr[:, :, 1] + 0.114 * f_arr[:, :, 2]
+    f_bw = np.clip((f_lum - 12.0) * 1.08 + 10.0, 0, 255)
+    f_arr[:, :, 0] = f_bw
+    f_arr[:, :, 1] = f_bw
+    f_arr[:, :, 2] = f_bw
+    face_bw = Image.fromarray(f_arr.astype(np.uint8), mode="RGBA")
+    bg_face = Image.new("RGBA", (180, 180), (20, 18, 26, 255))
+    bg_face.alpha_composite(face_bw)
     face_webp_path = assets_dir / "face-crop.webp"
     bg_face.save(face_webp_path, format="WEBP", quality=88, method=6)
 
-    # 2) Build RGBA hex-dot portrait with bloom & lavender rim glow
+    # 2) Build RGBA black-and-white hex-dot portrait with crisp silver bloom & rim glow
     target_h = 440
     target_w = int(round(cutout.width * target_h / cutout.height))
     small = cutout.resize((target_w, target_h), Image.Resampling.LANCZOS)
@@ -192,7 +198,6 @@ def build_portrait_assets(assets_dir: Path) -> dict[str, Any]:
 
     dot_canvas = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(dot_canvas)
-    lavender_tint = np.array([196.0, 181.0, 253.0], dtype=np.float32)
 
     step = 4.3
     row_step = step * 0.866
@@ -206,27 +211,24 @@ def build_portrait_assets(assets_dir: Path) -> dict[str, Any]:
             r, g, b, a = arr[iy, ix]
             if a > 40:
                 af = a / 255.0
-                rgb = np.array([r, g, b], dtype=np.float32)
                 lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
-                # Soft lift + subtle lavender theme blend so portrait feels dreamy and cohesive
-                tinted = rgb * 0.80 + lavender_tint * 0.20
-                tinted = np.clip(tinted * (0.78 + 0.45 * (lum ** 0.8)) + 14.0, 0, 255)
+                # Crisp monochrome silver-white tone mapping
+                gray = int(np.clip((lum ** 0.82) * 238.0 + 17.0, 0, 255))
                 rad = max(1.05, min(2.05, 1.0 + lum * 0.95))
-                # Soft dissolve near bottom edge
                 bottom_fade = min(1.0, max(0.0, (target_h - y) / (target_h * 0.14)))
                 alpha_byte = int(min(255, af * (175 + lum * 80) * bottom_fade))
                 if alpha_byte > 10:
-                    col = (int(tinted[0]), int(tinted[1]), int(tinted[2]), alpha_byte)
+                    col = (gray, gray, gray, alpha_byte)
                     draw.ellipse((x - rad, y - rad, x + rad, y + rad), fill=col)
             x += step
         y += row_step
         row += 1
 
-    # Add soft bloom & lavender rim glow behind the dot portrait
+    # Add soft monochrome white-silver bloom & rim glow
     alpha_mask = dot_canvas.split()[3]
-    rim = Image.new("RGBA", (target_w, target_h), (196, 181, 253, 0))
-    rim.putalpha(alpha_mask.filter(ImageFilter.GaussianBlur(radius=11)).point(lambda v: int(v * 0.52)))
-    bloom = dot_canvas.filter(ImageFilter.GaussianBlur(radius=4.0))
+    rim = Image.new("RGBA", (target_w, target_h), (235, 235, 240, 0))
+    rim.putalpha(alpha_mask.filter(ImageFilter.GaussianBlur(radius=11)).point(lambda v: int(v * 0.48)))
+    bloom = dot_canvas.filter(ImageFilter.GaussianBlur(radius=3.8))
 
     final_portrait = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 0))
     final_portrait.alpha_composite(rim)
@@ -236,8 +238,7 @@ def build_portrait_assets(assets_dir: Path) -> dict[str, Any]:
     portrait_webp_path = assets_dir / "portrait-dots.webp"
     final_portrait.save(portrait_webp_path, format="WEBP", quality=88, method=6)
 
-    # 3) Generate ~6,000–7,200 coarser intro dots (placed in Hero SVG coords: portrait right side)
-    # Portrait sits anchored near bottom-right of 1000x480 hero
+    # 3) Generate coarser monochrome intro dots (placed in Hero SVG coords: portrait right side)
     hero_ph = 442
     hero_pw = int(round(target_w * hero_ph / target_h))
     hero_left = 1000 - hero_pw - 26
@@ -255,9 +256,8 @@ def build_portrait_assets(assets_dir: Path) -> dict[str, Any]:
             r, g, b, a = arr[py, px]
             if a > 90:
                 lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
-                rgb = np.array([r, g, b], dtype=np.float32) * 0.78 + lavender_tint * 0.22
-                rgb = np.clip(rgb * (0.76 + 0.48 * lum) + 12.0, 0, 255)
-                hx = f"#{int(rgb[0]):02x}{int(rgb[1]):02x}{int(rgb[2]):02x}"
+                gray = int(np.clip((lum ** 0.82) * 238.0 + 17.0, 0, 255))
+                hx = f"#{gray:02x}{gray:02x}{gray:02x}"
                 cx = round(hero_left + ix_f * (hero_pw / target_w), 1)
                 cy = round(hero_top + iy_f * (hero_ph / target_h), 1)
                 rad = round(float(1.15 + lum * 1.15), 2)
