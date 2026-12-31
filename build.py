@@ -53,6 +53,8 @@ PROFILE = {
     ],
     "tagline": "Turning ideas into clean code, machine learning models, and interactive apps.",
     "github_url": "https://github.com/hargunsingh-23",
+    "leetcode_username": "hargunsingh-23",
+    "leetcode_url": "https://leetcode.com/u/hargunsingh-23/",
 }
 
 # Dreamy soft lavender dark theme (no space look, no harsh neon lines)
@@ -952,6 +954,187 @@ def generate_stats_svg(data: dict[str, Any]) -> str:
 """
 
 
+def fetch_or_load_leetcode_data(username: str, refresh: bool = False) -> dict[str, Any]:
+    """Fetch live LeetCode stats via public GraphQL API, caching to data/leetcode.json."""
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    cache_path = DATA_DIR / "leetcode.json"
+    raw: dict[str, Any] | None = None
+
+    if refresh or not cache_path.exists():
+        query = (
+            "query getUserProfile($username: String!) {"
+            " matchedUser(username: $username) {"
+            "  username"
+            "  profile { ranking reputation realName }"
+            "  submitStats: submitStatsGlobal { acSubmissionNum { difficulty count submissions } }"
+            "  userCalendar { streak totalActiveDays }"
+            " }"
+            " allQuestionsCount { difficulty count }"
+            "}"
+        )
+        payload = json.dumps({"query": query, "variables": {"username": username}}).encode("utf-8")
+        req = urllib.request.Request(
+            "https://leetcode.com/graphql",
+            data=payload,
+            headers={
+                "Content-Type": "application/json",
+                "Referer": "https://leetcode.com",
+                "User-Agent": "Mozilla/5.0 (compatible; GitHubProfileBuilder/1.0)",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                parsed = json.loads(resp.read().decode("utf-8"))
+                if parsed.get("data", {}).get("matchedUser"):
+                    raw = parsed["data"]
+                    cache_path.write_text(json.dumps(raw, indent=2), encoding="utf-8")
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+            print(f"WARN: LeetCode fetch failed ({exc}); using cache if available.")
+
+    if raw is None and cache_path.exists():
+        raw = json.loads(cache_path.read_text(encoding="utf-8"))
+
+    if raw is None:
+        return {
+            "username": username,
+            "total_solved": 0,
+            "total_all": 0,
+            "easy_solved": 0,
+            "easy_total": 0,
+            "medium_solved": 0,
+            "medium_total": 0,
+            "hard_solved": 0,
+            "hard_total": 0,
+            "streak": 0,
+            "active_days": 0,
+            "ranking": 0,
+        }
+
+    user = raw.get("matchedUser") or {}
+    ac_list = (user.get("submitStats") or {}).get("acSubmissionNum") or []
+    all_list = raw.get("allQuestionsCount") or []
+    ac_map = {item["difficulty"]: int(item["count"]) for item in ac_list}
+    all_map = {item["difficulty"]: int(item["count"]) for item in all_list}
+    cal = user.get("userCalendar") or {}
+    prof = user.get("profile") or {}
+    return {
+        "username": user.get("username", username),
+        "total_solved": ac_map.get("All", 0),
+        "total_all": all_map.get("All", 0),
+        "easy_solved": ac_map.get("Easy", 0),
+        "easy_total": all_map.get("Easy", 0),
+        "medium_solved": ac_map.get("Medium", 0),
+        "medium_total": all_map.get("Medium", 0),
+        "hard_solved": ac_map.get("Hard", 0),
+        "hard_total": all_map.get("Hard", 0),
+        "streak": int(cal.get("streak", 0)),
+        "active_days": int(cal.get("totalActiveDays", 0)),
+        "ranking": int(prof.get("ranking", 0)),
+    }
+
+
+def generate_leetcode_svg(lc: dict[str, Any]) -> str:
+    w, h = 1000, 270
+    uid = "lc"
+
+    total_solved = lc["total_solved"]
+    total_all = max(1, lc["total_all"])
+    pct = total_solved / total_all
+
+    # Progress ring (left)
+    cx, cy, r = 136, 138, 66
+    circ = 2.0 * math.pi * r
+    seg = max(0.0, min(1.0, pct)) * circ
+    ring_arc = ""
+    if total_solved > 0:
+        ring_arc = (
+            f'<circle class="lc-ring" cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{THEME["chart1"]}" '
+            f'stroke-width="14" stroke-linecap="round" stroke-dasharray="{seg:.2f} {circ:.2f}" '
+            f'transform="rotate(-90 {cx} {cy})" filter="url(#glow-{uid})"/>'
+        )
+
+    # Easy / Medium / Hard horizontal progress bars (center)
+    bars = [
+        ("EASY", lc["easy_solved"], lc["easy_total"], THEME["chart1"]),
+        ("MEDIUM", lc["medium_solved"], lc["medium_total"], THEME["chart2"]),
+        ("HARD", lc["hard_solved"], lc["hard_total"], THEME["chart3"]),
+    ]
+    bar_svgs = []
+    bx, bw = 278, 360
+    for i, (label, solved, total, col) in enumerate(bars):
+        by = 70 + i * 58
+        frac = (solved / max(1, total)) if total > 0 else 0.0
+        fill_w = max(0.0, min(1.0, frac)) * bw
+        fill_rect = (
+            f'<rect class="lc-bar" x="{bx}" y="{by + 12}" width="{fill_w:.2f}" height="10" rx="5" fill="{col}"/>'
+            if solved > 0
+            else ""
+        )
+        bar_svgs.append(f"""
+        <text x="{bx}" y="{by}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{THEME['light']}">{label}</text>
+        <text x="{bx + bw}" y="{by}" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="{THEME['muted']}">{solved} / {total}</text>
+        <rect x="{bx}" y="{by + 12}" width="{bw}" height="10" rx="5" fill="{THEME['card_border']}" fill-opacity="0.7"/>
+        {fill_rect}
+        """)
+
+    # Right-side metric tiles
+    rank_str = f"#{lc['ranking']:,}" if lc["ranking"] > 0 and lc["ranking"] < 5_000_000 else "Unranked"
+    right_tiles = [
+        ("STREAK", f"{lc['streak']}d", THEME["chart1"]),
+        ("ACTIVE DAYS", str(lc["active_days"]), THEME["chart2"]),
+        ("GLOBAL RANK", rank_str, THEME["chart3"]),
+    ]
+    tile_svgs = []
+    tx, tw = 682, 274
+    for i, (label, val, col) in enumerate(right_tiles):
+        ty = 40 + i * 66
+        tile_svgs.append(f"""
+        <rect x="{tx}" y="{ty}" width="{tw}" height="54" rx="12" fill="{THEME['card']}" fill-opacity="0.88" stroke="{THEME['card_border']}" stroke-width="1"/>
+        <text x="{tx + 18}" y="{ty + 22}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.5" fill="{THEME['muted']}">{esc(label)}</text>
+        <text x="{tx + 18}" y="{ty + 43}" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="{col}">{esc(val)}</text>
+        """)
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t-{uid}">
+  <title id="t-{uid}">LeetCode Statistics for {esc(lc['username'])}</title>
+  <defs>
+    {_dreamy_bg_defs(uid)}
+    <clipPath id="cardClip-{uid}"><rect width="{w}" height="{h}" rx="20"/></clipPath>
+    <style>
+      @keyframes twinkle {{ 0%,100%{{opacity:0.2}} 50%{{opacity:0.9}} }}
+      @keyframes driftA {{ 0%,100%{{transform:translate(0,0)}} 50%{{transform:translate(24px,12px)}} }}
+      @keyframes driftB {{ 0%,100%{{transform:translate(0,0)}} 50%{{transform:translate(-22px,-14px)}} }}
+      @keyframes driftC {{ 0%,100%{{transform:translate(0,0)}} 50%{{transform:translate(14px,16px)}} }}
+      @keyframes fadeIn {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
+      .aur-a {{ animation: driftA 12s ease-in-out infinite; }}
+      .aur-b {{ animation: driftB 15s ease-in-out infinite; }}
+      .aur-c {{ animation: driftC 10s ease-in-out infinite; }}
+      .lc-ring, .lc-bar {{ opacity: 0; animation: fadeIn 1.4s ease-out 0.3s forwards; }}
+    </style>
+  </defs>
+  <g clip-path="url(#cardClip-{uid})">
+    {_dreamy_bg_layers(uid, w, h, 404)}
+
+    <!-- Ring card -->
+    <rect x="32" y="34" width="210" height="202" rx="16" fill="{THEME['card']}" fill-opacity="0.86" stroke="{THEME['card_border']}" stroke-width="1"/>
+    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{THEME['card_border']}" stroke-width="14"/>
+    {ring_arc}
+    <text x="{cx}" y="{cy + 2}" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="{THEME['text']}" filter="url(#glow-{uid})">{total_solved}</text>
+    <text x="{cx}" y="{cy + 24}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="{THEME['muted']}">/ {lc['total_all']} solved</text>
+    <text x="{cx}" y="224" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.2" fill="{THEME['subtle']}">@{esc(lc['username'])}</text>
+
+    <!-- Difficulty bars card -->
+    <rect x="256" y="34" width="406" height="202" rx="16" fill="{THEME['card']}" fill-opacity="0.86" stroke="{THEME['card_border']}" stroke-width="1"/>
+    <text x="278" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.6" fill="{THEME['subtle']}">SOLVED BY DIFFICULTY</text>
+    {''.join(bar_svgs)}
+
+    <!-- Right tiles -->
+    {''.join(tile_svgs)}
+  </g>
+</svg>
+"""
+
+
 def generate_footer_svg(name: str) -> str:
     w, h = 1000, 76
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t-foot">
@@ -965,7 +1148,7 @@ def generate_footer_svg(name: str) -> str:
   </defs>
   <rect width="{w}" height="{h}" rx="16" fill="url(#fg)" stroke="{THEME['card_border']}" stroke-width="1"/>
   <text x="500" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" letter-spacing="2" fill="{THEME['light']}">{esc(name.upper())} · {esc(PROFILE['username'])}</text>
-  <text x="500" y="55" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" fill="{THEME['subtle']}">Auto-updated daily from the GitHub API</text>
+  <text x="500" y="55" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" fill="{THEME['subtle']}">Auto-updated daily from GitHub &amp; LeetCode APIs</text>
 </svg>
 """
 
@@ -978,6 +1161,7 @@ def write_readme(out_dir: Path, name: str) -> None:
 <br />
 
 [![GitHub](https://img.shields.io/badge/GitHub-hargunsingh--23-c4b5fd?style=for-the-badge&logo=github&logoColor=19112c)](https://github.com/hargunsingh-23)
+[![LeetCode](https://img.shields.io/badge/LeetCode-hargunsingh--23-a78bfa?style=for-the-badge&logo=leetcode&logoColor=19112c)](https://leetcode.com/u/hargunsingh-23/)
 
 <br />
 
@@ -991,6 +1175,12 @@ def write_readme(out_dir: Path, name: str) -> None:
 
 <img src="assets/stats.svg" width="100%" alt="GitHub stats, 30-day charts, language bytes and stars for {esc(name)}" />
 
+<img src="assets/divider.svg" width="100%" alt="Divider" />
+
+<img src="assets/header-leetcode.svg" width="100%" alt="LeetCode Stats section header" />
+
+<img src="assets/leetcode.svg" width="100%" alt="LeetCode stats for {esc(name)}" />
+
 <br />
 
 <img src="assets/footer.svg" width="100%" alt="Profile footer" />
@@ -1002,7 +1192,7 @@ def write_readme(out_dir: Path, name: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build animated GitHub profile README SVGs.")
-    parser.add_argument("--refresh", action="store_true", help="Refetch live GitHub API data.")
+    parser.add_argument("--refresh", action="store_true", help="Refetch live GitHub and LeetCode API data.")
     parser.add_argument("--name", default=PROFILE["name"], help="Override display name for layout testing.")
     parser.add_argument("--role", default=PROFILE["role"], help="Override role line for layout testing.")
     parser.add_argument("--out-dir", default=str(ROOT), help="Output root directory.")
@@ -1013,6 +1203,7 @@ def main() -> None:
     assets_dir.mkdir(parents=True, exist_ok=True)
 
     data = fetch_or_load_github_data(PROFILE["username"], refresh=args.refresh)
+    lc_data = fetch_or_load_leetcode_data(PROFILE["leetcode_username"], refresh=args.refresh)
     portrait = build_portrait_assets(assets_dir)
 
     (assets_dir / "hero.svg").write_text(
@@ -1033,10 +1224,18 @@ def main() -> None:
         encoding="utf-8",
     )
     (assets_dir / "stats.svg").write_text(generate_stats_svg(data), encoding="utf-8")
+    (assets_dir / "header-leetcode.svg").write_text(
+        generate_header_svg("hlc", "LeetCode Stats", "Live problem solving progress · auto-updated daily"),
+        encoding="utf-8",
+    )
+    (assets_dir / "leetcode.svg").write_text(generate_leetcode_svg(lc_data), encoding="utf-8")
     (assets_dir / "footer.svg").write_text(generate_footer_svg(args.name), encoding="utf-8")
 
     write_readme(out_dir, args.name)
-    print(f"BUILT_OK out={out_dir} intro_dots={len(portrait['intro_dots'])} repos={len(data['top_repos'])}")
+    print(
+        f"BUILT_OK out={out_dir} intro_dots={len(portrait['intro_dots'])} "
+        f"repos={len(data['top_repos'])} lc_solved={lc_data['total_solved']}"
+    )
 
 
 if __name__ == "__main__":
