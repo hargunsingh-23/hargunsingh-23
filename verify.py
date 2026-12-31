@@ -76,7 +76,12 @@ def main() -> None:
         for mr in json.loads(ml_path.read_text()):
             if not mr.get("fork") and mr["name"] not in about_raw:
                 fail(f"about.svg missing ML-LIT repo {mr['full_name']}")
-    for r in repos[:4]:
+    personal_sorted = sorted(
+        [r for r in repos if r["name"] != user["login"]],
+        key=lambda r: (int(r.get("stargazers_count", 0)), r.get("pushed_at", "")),
+        reverse=True,
+    )
+    for r in personal_sorted[:4]:
         if r["name"] not in about_raw:
             fail(f"about.svg missing repo {r['name']}")
     for expected in (str(total_stars), str(total_forks), str(user["followers"]), str(total_contribs), str(len(repos))):
@@ -96,6 +101,15 @@ def main() -> None:
         if f">{lc_total}</text>" not in lc_svg:
             fail(f"leetcode.svg missing exact solved count {lc_total}")
         print(f"OK  leetcode accuracy    solved={lc_total}")
+
+    gfg_path = DATA / "gfg.json"
+    if gfg_path.exists():
+        gfg_raw = json.loads(gfg_path.read_text(encoding="utf-8"))
+        gfg_total = int(gfg_raw.get("total_problems_solved", 0) or 0)
+        gfg_svg = (ASSETS / "gfg.svg").read_text(encoding="utf-8")
+        if f">{gfg_total}</text>" not in gfg_svg:
+            fail(f"gfg.svg missing exact solved count {gfg_total}")
+        print(f"OK  gfg accuracy         solved={gfg_total}")
 
     # README image existence check
     readme = (ROOT / "README.md").read_text(encoding="utf-8")

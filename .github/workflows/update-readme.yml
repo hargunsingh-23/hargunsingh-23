@@ -21,7 +21,7 @@ jobs:
       - name: Install Python dependencies
         run: pip install Pillow numpy
 
-      - name: Refetch GitHub and LeetCode data and rebuild SVGs
+      - name: Refetch GitHub, LeetCode, and GFG data and rebuild SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 build.py --refresh

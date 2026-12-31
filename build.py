@@ -55,6 +55,8 @@ PROFILE = {
     "github_url": "https://github.com/hargunsingh-23",
     "leetcode_username": "hargunsingh-23",
     "leetcode_url": "https://leetcode.com/u/hargunsingh-23/",
+    "gfg_handle": "singhharaotf",
+    "gfg_url": "https://www.geeksforgeeks.org/profile/singhharaotf",
 }
 
 # Dreamy soft lavender dark theme (no space look, no harsh neon lines)
@@ -1135,6 +1137,118 @@ def generate_leetcode_svg(lc: dict[str, Any]) -> str:
 """
 
 
+def fetch_or_load_gfg_data(handle: str, refresh: bool = False) -> dict[str, Any]:
+    """Fetch live GeeksforGeeks stats via authapi, caching to data/gfg.json."""
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    cache_path = DATA_DIR / "gfg.json"
+    raw: dict[str, Any] | None = None
+
+    if refresh or not cache_path.exists():
+        url = f"https://authapi.geeksforgeeks.org/api-get/user-profile-info/?handle={handle}"
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; GitHubProfileBuilder/1.0)"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                parsed = json.loads(resp.read().decode("utf-8"))
+                if isinstance(parsed.get("data"), dict):
+                    raw = parsed["data"]
+                    cache_path.write_text(json.dumps(raw, indent=2), encoding="utf-8")
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+            print(f"WARN: GFG fetch failed ({exc}); using cache if available.")
+
+    if raw is None and cache_path.exists():
+        raw = json.loads(cache_path.read_text(encoding="utf-8"))
+
+    if raw is None:
+        return {
+            "handle": handle,
+            "total_solved": 0,
+            "score": 0,
+            "potd_solved": 0,
+            "longest_streak": 0,
+            "current_streak": 0,
+            "institute_rank": 0,
+            "institute": "",
+        }
+
+    return {
+        "handle": handle,
+        "total_solved": int(raw.get("total_problems_solved", 0) or 0),
+        "score": int(raw.get("score", 0) or 0),
+        "potd_solved": int(raw.get("pod_correct_submissions_count", 0) or 0),
+        "longest_streak": int(raw.get("pod_solved_longest_streak", 0) or 0),
+        "current_streak": int(raw.get("pod_solved_current_streak", 0) or 0),
+        "institute_rank": int(raw.get("institute_rank", 0) or 0),
+        "institute": str(raw.get("institute_name") or ""),
+    }
+
+
+def generate_gfg_svg(gfg: dict[str, Any]) -> str:
+    w, h = 1000, 236
+    uid = "gfg"
+
+    total_solved = gfg["total_solved"]
+    rank_str = f"#{gfg['institute_rank']:,}" if gfg["institute_rank"] > 0 else "Unranked"
+    inst_short = "MNNIT-A" if "MNNIT-A" in gfg["institute"] else (gfg["institute"][:18] or "—")
+
+    tiles = [
+        ("CODING SCORE", str(gfg["score"]), THEME["chart1"]),
+        ("POTD SOLVED", str(gfg["potd_solved"]), THEME["chart2"]),
+        ("LONGEST STREAK", f"{gfg['longest_streak']}d", THEME["chart3"]),
+        ("CURRENT STREAK", f"{gfg['current_streak']}d", THEME["chart1"]),
+        ("INSTITUTE RANK", rank_str, THEME["chart2"]),
+        ("INSTITUTE", inst_short, THEME["chart3"]),
+    ]
+    tile_svgs = []
+    tw, th = 222, 82
+    gx, gy = 14, 14
+    x0, y0 = 266, 30
+    for i, (label, val, col) in enumerate(tiles):
+        col_i = i % 3
+        row_i = i // 3
+        tx = x0 + col_i * (tw + gx)
+        ty = y0 + row_i * (th + gy)
+        tile_svgs.append(f"""
+        <rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="14" fill="{THEME['card']}" fill-opacity="0.88" stroke="{THEME['card_border']}" stroke-width="1"/>
+        <text x="{tx + 20}" y="{ty + 28}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="{THEME['muted']}">{esc(label)}</text>
+        <text x="{tx + 20}" y="{ty + 62}" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" fill="{col}">{esc(val)}</text>
+        """)
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t-{uid}">
+  <title id="t-{uid}">GeeksforGeeks Statistics for {esc(gfg['handle'])}</title>
+  <defs>
+    {_dreamy_bg_defs(uid)}
+    <clipPath id="cardClip-{uid}"><rect width="{w}" height="{h}" rx="20"/></clipPath>
+    <style>
+      @keyframes twinkle {{ 0%,100%{{opacity:0.2}} 50%{{opacity:0.9}} }}
+      @keyframes driftA {{ 0%,100%{{transform:translate(0,0)}} 50%{{transform:translate(24px,12px)}} }}
+      @keyframes driftB {{ 0%,100%{{transform:translate(0,0)}} 50%{{transform:translate(-22px,-14px)}} }}
+      @keyframes driftC {{ 0%,100%{{transform:translate(0,0)}} 50%{{transform:translate(14px,16px)}} }}
+      .aur-a {{ animation: driftA 12s ease-in-out infinite; }}
+      .aur-b {{ animation: driftB 15s ease-in-out infinite; }}
+      .aur-c {{ animation: driftC 10s ease-in-out infinite; }}
+    </style>
+  </defs>
+  <g clip-path="url(#cardClip-{uid})">
+    {_dreamy_bg_layers(uid, w, h, 505)}
+
+    <!-- Left total card -->
+    <rect x="32" y="30" width="218" height="178" rx="16" fill="{THEME['card']}" fill-opacity="0.86" stroke="{THEME['card_border']}" stroke-width="1"/>
+    <circle cx="141" cy="108" r="52" fill="none" stroke="{THEME['chart1']}" stroke-opacity="0.35" stroke-width="8"/>
+    <circle cx="141" cy="108" r="52" fill="none" stroke="{THEME['chart1']}" stroke-width="8" stroke-linecap="round" stroke-dasharray="220 327" transform="rotate(-90 141 108)" filter="url(#glow-{uid})"/>
+    <text x="141" y="116" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="32" font-weight="800" fill="{THEME['text']}" filter="url(#glow-{uid})">{total_solved}</text>
+    <text x="141" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="{THEME['muted']}">problems solved</text>
+    <text x="141" y="191" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.2" fill="{THEME['subtle']}">@{esc(gfg['handle'])}</text>
+
+    <!-- Stat tiles -->
+    {''.join(tile_svgs)}
+  </g>
+</svg>
+"""
+
+
 def generate_footer_svg(name: str) -> str:
     w, h = 1000, 76
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t-foot">
@@ -1148,7 +1262,7 @@ def generate_footer_svg(name: str) -> str:
   </defs>
   <rect width="{w}" height="{h}" rx="16" fill="url(#fg)" stroke="{THEME['card_border']}" stroke-width="1"/>
   <text x="500" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" letter-spacing="2" fill="{THEME['light']}">{esc(name.upper())} · {esc(PROFILE['username'])}</text>
-  <text x="500" y="55" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" fill="{THEME['subtle']}">Auto-updated daily from GitHub &amp; LeetCode APIs</text>
+  <text x="500" y="55" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" fill="{THEME['subtle']}">Auto-updated every 15 min from GitHub, LeetCode &amp; GFG APIs</text>
 </svg>
 """
 
@@ -1162,6 +1276,7 @@ def write_readme(out_dir: Path, name: str) -> None:
 
 [![GitHub](https://img.shields.io/badge/GitHub-hargunsingh--23-c4b5fd?style=for-the-badge&logo=github&logoColor=19112c)](https://github.com/hargunsingh-23)
 [![LeetCode](https://img.shields.io/badge/LeetCode-hargunsingh--23-a78bfa?style=for-the-badge&logo=leetcode&logoColor=19112c)](https://leetcode.com/u/hargunsingh-23/)
+[![GeeksforGeeks](https://img.shields.io/badge/GeeksforGeeks-singhharaotf-8b5cf6?style=for-the-badge&logo=geeksforgeeks&logoColor=19112c)](https://www.geeksforgeeks.org/profile/singhharaotf)
 
 <br />
 
@@ -1181,6 +1296,12 @@ def write_readme(out_dir: Path, name: str) -> None:
 
 <img src="assets/leetcode.svg" width="100%" alt="LeetCode stats for {esc(name)}" />
 
+<img src="assets/divider.svg" width="100%" alt="Divider" />
+
+<img src="assets/header-gfg.svg" width="100%" alt="GeeksforGeeks Stats section header" />
+
+<img src="assets/gfg.svg" width="100%" alt="GeeksforGeeks stats for {esc(name)}" />
+
 <br />
 
 <img src="assets/footer.svg" width="100%" alt="Profile footer" />
@@ -1192,7 +1313,7 @@ def write_readme(out_dir: Path, name: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build animated GitHub profile README SVGs.")
-    parser.add_argument("--refresh", action="store_true", help="Refetch live GitHub and LeetCode API data.")
+    parser.add_argument("--refresh", action="store_true", help="Refetch live GitHub, LeetCode, and GFG API data.")
     parser.add_argument("--name", default=PROFILE["name"], help="Override display name for layout testing.")
     parser.add_argument("--role", default=PROFILE["role"], help="Override role line for layout testing.")
     parser.add_argument("--out-dir", default=str(ROOT), help="Output root directory.")
@@ -1204,6 +1325,7 @@ def main() -> None:
 
     data = fetch_or_load_github_data(PROFILE["username"], refresh=args.refresh)
     lc_data = fetch_or_load_leetcode_data(PROFILE["leetcode_username"], refresh=args.refresh)
+    gfg_data = fetch_or_load_gfg_data(PROFILE["gfg_handle"], refresh=args.refresh)
     portrait = build_portrait_assets(assets_dir)
 
     (assets_dir / "hero.svg").write_text(
@@ -1225,16 +1347,21 @@ def main() -> None:
     )
     (assets_dir / "stats.svg").write_text(generate_stats_svg(data), encoding="utf-8")
     (assets_dir / "header-leetcode.svg").write_text(
-        generate_header_svg("hlc", "LeetCode Stats", "Live problem solving progress · auto-updated daily"),
+        generate_header_svg("hlc", "LeetCode Stats", "Live problem solving progress · auto-updated every 15 min"),
         encoding="utf-8",
     )
     (assets_dir / "leetcode.svg").write_text(generate_leetcode_svg(lc_data), encoding="utf-8")
+    (assets_dir / "header-gfg.svg").write_text(
+        generate_header_svg("hgfg", "GeeksforGeeks Stats", "Live problem solving progress · auto-updated every 15 min"),
+        encoding="utf-8",
+    )
+    (assets_dir / "gfg.svg").write_text(generate_gfg_svg(gfg_data), encoding="utf-8")
     (assets_dir / "footer.svg").write_text(generate_footer_svg(args.name), encoding="utf-8")
 
     write_readme(out_dir, args.name)
     print(
         f"BUILT_OK out={out_dir} intro_dots={len(portrait['intro_dots'])} "
-        f"repos={len(data['top_repos'])} lc_solved={lc_data['total_solved']}"
+        f"repos={len(data['top_repos'])} lc_solved={lc_data['total_solved']} gfg_solved={gfg_data['total_solved']}"
     )
 
 

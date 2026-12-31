@@ -102,11 +102,11 @@
     "watchers": 0,
     "default_branch": "main",
     "permissions": {
-      "admin": false,
-      "maintain": false,
-      "push": false,
-      "triage": false,
-      "pull": false
+      "admin": true,
+      "maintain": true,
+      "push": true,
+      "triage": true,
+      "pull": true
     }
   },
   {
@@ -212,11 +212,11 @@
     "watchers": 0,
     "default_branch": "feat/initial-drone-show-studio",
     "permissions": {
-      "admin": false,
-      "maintain": false,
-      "push": false,
-      "triage": false,
-      "pull": false
+      "admin": true,
+      "maintain": true,
+      "push": true,
+      "triage": true,
+      "pull": true
     }
   },
   {
@@ -322,11 +322,11 @@
     "watchers": 0,
     "default_branch": "main",
     "permissions": {
-      "admin": false,
-      "maintain": false,
-      "push": false,
-      "triage": false,
-      "pull": false
+      "admin": true,
+      "maintain": true,
+      "push": true,
+      "triage": true,
+      "pull": true
     }
   },
   {
@@ -398,13 +398,13 @@
     "deployments_url": "https://api.github.com/repos/hargunsingh-23/hargunsingh-23/deployments",
     "created_at": "2026-12-30T21:15:09Z",
     "updated_at": "2026-12-30T21:15:50Z",
-    "pushed_at": "2026-12-31T21:04:42Z",
+    "pushed_at": "2026-12-31T21:12:36Z",
     "git_url": "git://github.com/hargunsingh-23/hargunsingh-23.git",
     "ssh_url": "git@github.com:hargunsingh-23/hargunsingh-23.git",
     "clone_url": "https://github.com/hargunsingh-23/hargunsingh-23.git",
     "svn_url": "https://github.com/hargunsingh-23/hargunsingh-23",
     "homepage": null,
-    "size": 1813,
+    "size": 1863,
     "stargazers_count": 0,
     "watchers_count": 0,
     "language": "Python",
@@ -432,11 +432,11 @@
     "watchers": 0,
     "default_branch": "main",
     "permissions": {
-      "admin": false,
-      "maintain": false,
-      "push": false,
-      "triage": false,
-      "pull": false
+      "admin": true,
+      "maintain": true,
+      "push": true,
+      "triage": true,
+      "pull": true
     }
   },
   {
@@ -514,7 +514,7 @@
     "clone_url": "https://github.com/hargunsingh-23/leetcode-solutions.git",
     "svn_url": "https://github.com/hargunsingh-23/leetcode-solutions",
     "homepage": null,
-    "size": 0,
+    "size": 5,
     "stargazers_count": 0,
     "watchers_count": 0,
     "language": "Python",
@@ -542,11 +542,11 @@
     "watchers": 0,
     "default_branch": "main",
     "permissions": {
-      "admin": false,
-      "maintain": false,
-      "push": false,
-      "triage": false,
-      "pull": false
+      "admin": true,
+      "maintain": true,
+      "push": true,
+      "triage": true,
+      "pull": true
     }
   },
   {
@@ -652,11 +652,11 @@
     "watchers": 0,
     "default_branch": "main",
     "permissions": {
-      "admin": false,
-      "maintain": false,
-      "push": false,
-      "triage": false,
-      "pull": false
+      "admin": true,
+      "maintain": true,
+      "push": true,
+      "triage": true,
+      "pull": true
     }
   }
 ]

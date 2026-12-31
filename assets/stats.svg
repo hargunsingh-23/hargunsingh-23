@@ -66,7 +66,7 @@
         
         <rect x="602" y="34" width="176" height="96" rx="14" fill="#1b1331" fill-opacity="0.86" stroke="#44346b" stroke-width="1"/>
         <text x="622" y="66" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.6" fill="#b3a5d6">CONTRIBS (1Y)</text>
-        <text x="622" y="106" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#7dd3fc" filter="url(#glow-stats)">45</text>
+        <text x="622" y="106" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#7dd3fc" filter="url(#glow-stats)">59</text>
         
         <rect x="792" y="34" width="176" height="96" rx="14" fill="#1b1331" fill-opacity="0.86" stroke="#44346b" stroke-width="1"/>
         <text x="812" y="66" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.6" fill="#b3a5d6">PUBLIC REPOS</text>
@@ -78,10 +78,10 @@
     <text x="56" y="186" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#ede9fe">DAILY CONTRIBUTIONS (30 DAYS)</text>
     <line x1="68" y1="340" x2="472" y2="340" stroke="#44346b" stroke-width="1"/>
     <line x1="68" y1="273" x2="472" y2="273" stroke="#44346b" stroke-width="0.7" stroke-dasharray="3 4"/>
-    <path class="line-anim" d="M 68.0,340.0 L 81.9,329.7 L 95.9,288.5 L 109.8,340.0 L 123.7,340.0 L 137.7,340.0 L 151.6,340.0 L 165.5,340.0 L 179.4,340.0 L 193.4,340.0 L 207.3,340.0 L 221.2,340.0 L 235.2,340.0 L 249.1,340.0 L 263.0,340.0 L 277.0,340.0 L 290.9,340.0 L 304.8,340.0 L 318.8,340.0 L 332.7,340.0 L 346.6,340.0 L 360.6,340.0 L 374.5,340.0 L 388.4,340.0 L 402.3,340.0 L 416.3,340.0 L 430.2,340.0 L 444.1,340.0 L 458.1,247.2 L 472.0,206.0" fill="none" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-stats)"/>
-    <text x="68" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9e8ec7">12-02</text>
-    <text x="472" y="362" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9e8ec7">12-31</text>
-    <text x="58" y="212" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#9e8ec7">13</text>
+    <path class="line-anim" d="M 68.0,331.1 L 81.9,295.3 L 95.9,340.0 L 109.8,340.0 L 123.7,340.0 L 137.7,340.0 L 151.6,340.0 L 165.5,340.0 L 179.4,340.0 L 193.4,340.0 L 207.3,340.0 L 221.2,340.0 L 235.2,340.0 L 249.1,340.0 L 263.0,340.0 L 277.0,340.0 L 290.9,340.0 L 304.8,340.0 L 318.8,340.0 L 332.7,340.0 L 346.6,340.0 L 360.6,340.0 L 374.5,340.0 L 388.4,340.0 L 402.3,340.0 L 416.3,340.0 L 430.2,340.0 L 444.1,277.5 L 458.1,214.9 L 472.0,206.0" fill="none" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-stats)"/>
+    <text x="68" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9e8ec7">12-03</text>
+    <text x="472" y="362" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9e8ec7">01-01</text>
+    <text x="58" y="212" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#9e8ec7">15</text>
 
     <!-- Line Chart 2: Cumulative Forks (30d) -->
     <rect x="508" y="156" width="460" height="226" rx="16" fill="#1b1331" fill-opacity="0.84" stroke="#44346b" stroke-width="1"/>
@@ -89,16 +89,16 @@
     <line x1="536" y1="340" x2="940" y2="340" stroke="#44346b" stroke-width="1"/>
     <line x1="536" y1="273" x2="940" y2="273" stroke="#44346b" stroke-width="0.7" stroke-dasharray="3 4"/>
     <path class="line-anim" d="M 536.0,340.0 L 549.9,340.0 L 563.9,340.0 L 577.8,340.0 L 591.7,340.0 L 605.7,340.0 L 619.6,340.0 L 633.5,340.0 L 647.4,340.0 L 661.4,340.0 L 675.3,340.0 L 689.2,340.0 L 703.2,340.0 L 717.1,340.0 L 731.0,340.0 L 745.0,340.0 L 758.9,340.0 L 772.8,340.0 L 786.8,340.0 L 800.7,340.0 L 814.6,340.0 L 828.6,340.0 L 842.5,340.0 L 856.4,340.0 L 870.3,340.0 L 884.3,340.0 L 898.2,340.0 L 912.1,340.0 L 926.1,340.0 L 940.0,340.0" fill="none" stroke="#fcd34d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="536" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9e8ec7">12-02</text>
-    <text x="940" y="362" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9e8ec7">12-31</text>
+    <text x="536" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9e8ec7">12-03</text>
+    <text x="940" y="362" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9e8ec7">01-01</text>
     <text x="526" y="212" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#9e8ec7">0</text>
 
     <!-- Donut 1: Languages by Bytes -->
     <rect x="32" y="408" width="460" height="236" rx="16" fill="#1b1331" fill-opacity="0.84" stroke="#44346b" stroke-width="1"/>
     <text x="56" y="438" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#ede9fe">LANGUAGES BY BYTES</text>
-    <circle cx="168" cy="530" r="62" fill="none" stroke="#7dd3fc" stroke-width="20" stroke-dasharray="217.33 389.56" stroke-dashoffset="-0.00" transform="rotate(-90 168 530)"/><circle cx="168" cy="530" r="62" fill="none" stroke="#c4b5fd" stroke-width="20" stroke-dasharray="162.65 389.56" stroke-dashoffset="-217.33" transform="rotate(-90 168 530)"/><circle cx="168" cy="530" r="62" fill="none" stroke="#fcd34d" stroke-width="20" stroke-dasharray="9.57 389.56" stroke-dashoffset="-379.99" transform="rotate(-90 168 530)"/>
+    <circle cx="168" cy="530" r="62" fill="none" stroke="#7dd3fc" stroke-width="20" stroke-dasharray="212.83 389.56" stroke-dashoffset="-0.00" transform="rotate(-90 168 530)"/><circle cx="168" cy="530" r="62" fill="none" stroke="#c4b5fd" stroke-width="20" stroke-dasharray="167.35 389.56" stroke-dashoffset="-212.83" transform="rotate(-90 168 530)"/><circle cx="168" cy="530" r="62" fill="none" stroke="#fcd34d" stroke-width="20" stroke-dasharray="9.37 389.56" stroke-dashoffset="-380.18" transform="rotate(-90 168 530)"/>
     <text x="168" y="535" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#f5f3ff">3</text>
-    <circle cx="272" cy="496" r="5" fill="#7dd3fc"/><text x="286" y="501" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f5f3ff">TypeScript · 55.8%</text><circle cx="272" cy="528" r="5" fill="#c4b5fd"/><text x="286" y="533" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f5f3ff">Python · 41.8%</text><circle cx="272" cy="560" r="5" fill="#fcd34d"/><text x="286" y="565" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f5f3ff">Other · 2.5%</text>
+    <circle cx="272" cy="496" r="5" fill="#7dd3fc"/><text x="286" y="501" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f5f3ff">TypeScript · 54.6%</text><circle cx="272" cy="528" r="5" fill="#c4b5fd"/><text x="286" y="533" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f5f3ff">Python · 43.0%</text><circle cx="272" cy="560" r="5" fill="#fcd34d"/><text x="286" y="565" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f5f3ff">Other · 2.4%</text>
 
     <!-- Donut 2: Stars by Repo -->
     <rect x="508" y="408" width="460" height="236" rx="16" fill="#1b1331" fill-opacity="0.84" stroke="#44346b" stroke-width="1"/>

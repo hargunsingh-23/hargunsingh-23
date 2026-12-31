@@ -16,5 +16,5 @@
   <text x="500" y="37" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" letter-spacing="3.5" fill="#ede9fe">LEETCODE STATS</text>
   <circle class="dotp" cx="622" cy="32" r="3" fill="#c4b5fd"/>
   <line x1="635" y1="32" x2="980" y2="32" stroke="url(#hg-hlc)" stroke-width="1.2"/>
-  <text x="500" y="55" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" fill="#9e8ec7">Live problem solving progress · auto-updated daily</text>
+  <text x="500" y="55" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" fill="#9e8ec7">Live problem solving progress · auto-updated every 15 min</text>
 </svg>
