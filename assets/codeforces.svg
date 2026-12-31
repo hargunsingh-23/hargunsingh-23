@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 236" width="1000" height="236" role="img" aria-labelledby="t-cf">
+  <title id="t-cf">Codeforces Statistics for hargunsingh-23</title>
+  <defs>
+    
+    <linearGradient id="bg-cf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e0a19"/>
+      <stop offset="52%" stop-color="#19112c"/>
+      <stop offset="100%" stop-color="#251a40"/>
+    </linearGradient>
+    <radialGradient id="aur1-cf" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aur2-cf" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d8b4fe" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d8b4fe" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aur3-cf" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dotgrid-cf" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="#c4b5fd" fill-opacity="0.10"/>
+    </pattern>
+    <filter id="glow-cf" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    
+    <clipPath id="cardClip-cf"><rect width="1000" height="236" rx="20"/></clipPath>
+    <style>
+      @keyframes twinkle { 0%,100%{opacity:0.2} 50%{opacity:0.9} }
+      @keyframes driftA { 0%,100%{transform:translate(0,0)} 50%{transform:translate(24px,12px)} }
+      @keyframes driftB { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-22px,-14px)} }
+      @keyframes driftC { 0%,100%{transform:translate(0,0)} 50%{transform:translate(14px,16px)} }
+      .aur-a { animation: driftA 12s ease-in-out infinite; }
+      .aur-b { animation: driftB 15s ease-in-out infinite; }
+      .aur-c { animation: driftC 10s ease-in-out infinite; }
+    </style>
+  </defs>
+  <g clip-path="url(#cardClip-cf)">
+    
+    <rect width="1000" height="236" rx="20" fill="url(#bg-cf)"/>
+    <rect width="1000" height="236" rx="20" fill="url(#dotgrid-cf)"/>
+    <ellipse class="aur-a" cx="220" cy="66" rx="320" ry="122" fill="url(#aur1-cf)"/>
+    <ellipse class="aur-b" cx="780" cy="160" rx="360" ry="127" fill="url(#aur2-cf)"/>
+    <ellipse class="aur-c" cx="550" cy="37" rx="280" ry="89" fill="url(#aur3-cf)"/>
+    <circle class="bokeh b0" cx="792" cy="44" r="29" fill="#c4b5fd" fill-opacity="0.045"/><circle class="bokeh b1" cx="722" cy="141" r="39" fill="#d8b4fe" fill-opacity="0.045"/><circle class="bokeh b2" cx="398" cy="64" r="32" fill="#c4b5fd" fill-opacity="0.045"/><circle class="bokeh b0" cx="526" cy="145" r="23" fill="#d8b4fe" fill-opacity="0.045"/><circle class="bokeh b1" cx="723" cy="76" r="38" fill="#c4b5fd" fill-opacity="0.045"/><circle class="bokeh b2" cx="348" cy="34" r="42" fill="#d8b4fe" fill-opacity="0.045"/><circle class="bokeh b0" cx="380" cy="135" r="28" fill="#c4b5fd" fill-opacity="0.045"/>
+    <circle cx="123" cy="208" r="1.4" fill="#ede9fe" style="animation:twinkle 3.68s ease-in-out 2.86s infinite"/><circle cx="95" cy="144" r="1.2" fill="#ede9fe" style="animation:twinkle 4.61s ease-in-out 1.68s infinite"/><circle cx="171" cy="183" r="1.5" fill="#ede9fe" style="animation:twinkle 4.19s ease-in-out 0.97s infinite"/><circle cx="793" cy="203" r="1.1" fill="#ede9fe" style="animation:twinkle 4.91s ease-in-out 1.73s infinite"/><circle cx="100" cy="63" r="1.6" fill="#ede9fe" style="animation:twinkle 5.17s ease-in-out 1.09s infinite"/><circle cx="104" cy="109" r="2.0" fill="#ede9fe" style="animation:twinkle 4.65s ease-in-out 0.97s infinite"/><circle cx="334" cy="75" r="1.3" fill="#ede9fe" style="animation:twinkle 5.1s ease-in-out 1.49s infinite"/><circle cx="348" cy="42" r="1.7" fill="#ede9fe" style="animation:twinkle 5.11s ease-in-out 1.88s infinite"/><circle cx="643" cy="132" r="1.6" fill="#ede9fe" style="animation:twinkle 2.65s ease-in-out 2.57s infinite"/><circle cx="490" cy="61" r="1.8" fill="#ede9fe" style="animation:twinkle 4.15s ease-in-out 1.56s infinite"/><circle cx="368" cy="24" r="1.0" fill="#ede9fe" style="animation:twinkle 3.71s ease-in-out 1.63s infinite"/><circle cx="902" cy="24" r="1.1" fill="#ede9fe" style="animation:twinkle 4.59s ease-in-out 0.7s infinite"/><circle cx="817" cy="197" r="1.9" fill="#ede9fe" style="animation:twinkle 2.61s ease-in-out 2.99s infinite"/><circle cx="745" cy="99" r="1.5" fill="#ede9fe" style="animation:twinkle 4.06s ease-in-out 1.13s infinite"/><circle cx="451" cy="40" r="1.6" fill="#ede9fe" style="animation:twinkle 3.08s ease-in-out 2.8s infinite"/><circle cx="563" cy="125" r="1.8" fill="#ede9fe" style="animation:twinkle 4.56s ease-in-out 1.86s infinite"/><circle cx="243" cy="109" r="1.9" fill="#ede9fe" style="animation:twinkle 3.96s ease-in-out 0.47s infinite"/><circle cx="881" cy="100" r="1.8" fill="#ede9fe" style="animation:twinkle 4.33s ease-in-out 2.23s infinite"/>
+    <rect x="0.75" y="0.75" width="998.5" height="234.5" rx="19.5" fill="none" stroke="#44346b" stroke-width="1.2" stroke-opacity="0.75"/>
+    
+
+    <!-- Left rating card -->
+    <rect x="32" y="30" width="218" height="178" rx="16" fill="#1b1331" fill-opacity="0.86" stroke="#44346b" stroke-width="1"/>
+    <text x="141" y="64" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.6" fill="#b3a5d6">CURRENT RATING</text>
+    <text x="141" y="114" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="36" font-weight="800" fill="#f5f3ff" filter="url(#glow-cf)">—</text>
+    <rect x="81" y="132" width="120" height="24" rx="12" fill="#c4b5fd" fill-opacity="0.16" stroke="#c4b5fd" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="141" y="148" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#ede9fe">Unrated</text>
+    <text x="141" y="191" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.2" fill="#9e8ec7">@hargunsingh-23</text>
+
+    <!-- Stat tiles -->
+    
+        <rect x="266" y="30" width="222" height="82" rx="14" fill="#1b1331" fill-opacity="0.88" stroke="#44346b" stroke-width="1"/>
+        <text x="286" y="58" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="#b3a5d6">MAX RATING</text>
+        <text x="286" y="92" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" fill="#7dd3fc">—</text>
+        
+        <rect x="502" y="30" width="222" height="82" rx="14" fill="#1b1331" fill-opacity="0.88" stroke="#44346b" stroke-width="1"/>
+        <text x="522" y="58" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="#b3a5d6">MAX RANK</text>
+        <text x="522" y="92" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" fill="#fcd34d">Unrated</text>
+        
+        <rect x="738" y="30" width="222" height="82" rx="14" fill="#1b1331" fill-opacity="0.88" stroke="#44346b" stroke-width="1"/>
+        <text x="758" y="58" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="#b3a5d6">PROBLEMS SOLVED</text>
+        <text x="758" y="92" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" fill="#c4b5fd">0</text>
+        
+        <rect x="266" y="126" width="222" height="82" rx="14" fill="#1b1331" fill-opacity="0.88" stroke="#44346b" stroke-width="1"/>
+        <text x="286" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="#b3a5d6">CONTESTS</text>
+        <text x="286" y="188" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" fill="#7dd3fc">0</text>
+        
+        <rect x="502" y="126" width="222" height="82" rx="14" fill="#1b1331" fill-opacity="0.88" stroke="#44346b" stroke-width="1"/>
+        <text x="522" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="#b3a5d6">SUBMISSIONS</text>
+        <text x="522" y="188" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" fill="#fcd34d">0</text>
+        
+        <rect x="738" y="126" width="222" height="82" rx="14" fill="#1b1331" fill-opacity="0.88" stroke="#44346b" stroke-width="1"/>
+        <text x="758" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="#b3a5d6">CONTRIBUTION</text>
+        <text x="758" y="188" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" fill="#c4b5fd">0</text>
+        
+  </g>
+</svg>

@@ -54,7 +54,7 @@
     <rect x="32" y="30" width="218" height="178" rx="16" fill="#1b1331" fill-opacity="0.86" stroke="#44346b" stroke-width="1"/>
     <circle cx="141" cy="108" r="52" fill="none" stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="8"/>
     <circle cx="141" cy="108" r="52" fill="none" stroke="#7dd3fc" stroke-width="8" stroke-linecap="round" stroke-dasharray="220 327" transform="rotate(-90 141 108)" filter="url(#glow-gfg)"/>
-    <text x="141" y="116" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="32" font-weight="800" fill="#f5f3ff" filter="url(#glow-gfg)">58</text>
+    <text x="141" y="116" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="32" font-weight="800" fill="#f5f3ff" filter="url(#glow-gfg)">59</text>
     <text x="141" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#b3a5d6">problems solved</text>
     <text x="141" y="191" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.2" fill="#9e8ec7">@singhharaotf</text>
 
@@ -62,11 +62,11 @@
     
         <rect x="266" y="30" width="222" height="82" rx="14" fill="#1b1331" fill-opacity="0.88" stroke="#44346b" stroke-width="1"/>
         <text x="286" y="58" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="#b3a5d6">CODING SCORE</text>
-        <text x="286" y="92" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" fill="#7dd3fc">230</text>
+        <text x="286" y="92" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" fill="#7dd3fc">234</text>
         
         <rect x="502" y="30" width="222" height="82" rx="14" fill="#1b1331" fill-opacity="0.88" stroke="#44346b" stroke-width="1"/>
         <text x="522" y="58" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="#b3a5d6">POTD SOLVED</text>
-        <text x="522" y="92" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" fill="#fcd34d">55</text>
+        <text x="522" y="92" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" fill="#fcd34d">56</text>
         
         <rect x="738" y="30" width="222" height="82" rx="14" fill="#1b1331" fill-opacity="0.88" stroke="#44346b" stroke-width="1"/>
         <text x="758" y="58" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="#b3a5d6">LONGEST STREAK</text>
@@ -74,11 +74,11 @@
         
         <rect x="266" y="126" width="222" height="82" rx="14" fill="#1b1331" fill-opacity="0.88" stroke="#44346b" stroke-width="1"/>
         <text x="286" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="#b3a5d6">CURRENT STREAK</text>
-        <text x="286" y="188" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" fill="#7dd3fc">0d</text>
+        <text x="286" y="188" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" fill="#7dd3fc">1d</text>
         
         <rect x="502" y="126" width="222" height="82" rx="14" fill="#1b1331" fill-opacity="0.88" stroke="#44346b" stroke-width="1"/>
         <text x="522" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="#b3a5d6">INSTITUTE RANK</text>
-        <text x="522" y="188" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" fill="#fcd34d">#3,623</text>
+        <text x="522" y="188" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" fill="#fcd34d">#3,597</text>
         
         <rect x="738" y="126" width="222" height="82" rx="14" fill="#1b1331" fill-opacity="0.88" stroke="#44346b" stroke-width="1"/>
         <text x="758" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="#b3a5d6">INSTITUTE</text>
