@@ -114,12 +114,12 @@
           <rect x="336" y="280" width="626" height="102" rx="14" fill="#1b1331" fill-opacity="0.82" stroke="#44346b" stroke-opacity="1" stroke-width="1"/>
           <rect x="352" y="296" width="10" height="14" rx="2" fill="none" stroke="#c4b5fd" stroke-width="1.4"/>
           <line x1="355" y1="301" x2="359" y2="301" stroke="#c4b5fd" stroke-width="1.2"/>
-          <text x="370" y="308" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#f5f3ff">drone-show-studio</text>
+          <text x="370" y="308" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#f5f3ff">vishanti-ledger</text>
           
-          <text x="942" y="307" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9e8ec7">Updated 2026-12-30</text>
-          <text x="366" y="330" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">Full-stack Drone Show Studio with Three.js InstancedMesh 3D</text><text x="366" y="346" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">quadcopters, GSAP ScrollTrigger DS hero, Attack/Lock-On…</text>
-          <circle cx="371" cy="365" r="4" fill="#c4b5fd"/>
-          <text x="382" y="369" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#ede9fe">TypeScript</text>
+          <text x="942" y="307" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9e8ec7">Updated 2026-12-31</text>
+          <text x="366" y="330" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">Vishanti Ledger is a tamper-evident grievance redressal portal</text><text x="366" y="346" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">where complaints follow a server-enforced lifecycle and every…</text>
+          <circle cx="371" cy="365" r="4" fill="#7dd3fc"/>
+          <text x="382" y="369" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#ede9fe">Python</text>
           <text x="530" y="369" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">★ 0</text>
           <text x="590" y="369" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">⑂ 0</text>
         </g>
@@ -128,12 +128,12 @@
           <rect x="336" y="396" width="626" height="102" rx="14" fill="#1b1331" fill-opacity="0.82" stroke="#44346b" stroke-opacity="1" stroke-width="1"/>
           <rect x="352" y="412" width="10" height="14" rx="2" fill="none" stroke="#c4b5fd" stroke-width="1.4"/>
           <line x1="355" y1="417" x2="359" y2="417" stroke="#c4b5fd" stroke-width="1.2"/>
-          <text x="370" y="424" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#f5f3ff">astrolabe</text>
+          <text x="370" y="424" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#f5f3ff">drone-show-studio</text>
           
-          <text x="942" y="423" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9e8ec7">Updated 2026-10-29</text>
-          <text x="366" y="446" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">Offline Android sensor monitor and tool suite built with</text><text x="366" y="462" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">Flutter.</text>
-          <circle cx="371" cy="481" r="4" fill="#fcd34d"/>
-          <text x="382" y="485" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#ede9fe">Dart</text>
+          <text x="942" y="423" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9e8ec7">Updated 2026-12-30</text>
+          <text x="366" y="446" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">Full-stack Drone Show Studio with Three.js InstancedMesh 3D</text><text x="366" y="462" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">quadcopters, GSAP ScrollTrigger DS hero, Attack/Lock-On…</text>
+          <circle cx="371" cy="481" r="4" fill="#c4b5fd"/>
+          <text x="382" y="485" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#ede9fe">TypeScript</text>
           <text x="530" y="485" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">★ 0</text>
           <text x="590" y="485" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">⑂ 0</text>
         </g>
@@ -142,12 +142,12 @@
           <rect x="336" y="512" width="626" height="102" rx="14" fill="#1b1331" fill-opacity="0.82" stroke="#44346b" stroke-opacity="1" stroke-width="1"/>
           <rect x="352" y="528" width="10" height="14" rx="2" fill="none" stroke="#c4b5fd" stroke-width="1.4"/>
           <line x1="355" y1="533" x2="359" y2="533" stroke="#c4b5fd" stroke-width="1.2"/>
-          <text x="370" y="540" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#f5f3ff">Eye-of-Agamotto</text>
+          <text x="370" y="540" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#f5f3ff">astrolabe</text>
           
           <text x="942" y="539" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9e8ec7">Updated 2026-10-29</text>
-          <text x="366" y="562" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">Real-time, offline desktop system monitor built with Python,</text><text x="366" y="578" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">PySide6, and pyqtgraph.</text>
-          <circle cx="371" cy="597" r="4" fill="#7dd3fc"/>
-          <text x="382" y="601" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#ede9fe">Python</text>
+          <text x="366" y="562" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">Offline Android sensor monitor and tool suite built with</text><text x="366" y="578" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">Flutter.</text>
+          <circle cx="371" cy="597" r="4" fill="#fcd34d"/>
+          <text x="382" y="601" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#ede9fe">Dart</text>
           <text x="530" y="601" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">★ 0</text>
           <text x="590" y="601" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">⑂ 0</text>
         </g>
@@ -156,10 +156,10 @@
           <rect x="336" y="628" width="626" height="102" rx="14" fill="#1b1331" fill-opacity="0.82" stroke="#44346b" stroke-opacity="1" stroke-width="1"/>
           <rect x="352" y="644" width="10" height="14" rx="2" fill="none" stroke="#c4b5fd" stroke-width="1.4"/>
           <line x1="355" y1="649" x2="359" y2="649" stroke="#c4b5fd" stroke-width="1.2"/>
-          <text x="370" y="656" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#f5f3ff">vishanti-ledger</text>
+          <text x="370" y="656" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#f5f3ff">Eye-of-Agamotto</text>
           
-          <text x="942" y="655" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9e8ec7">Updated 2026-10-26</text>
-          <text x="366" y="678" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">Vishanti Ledger is a tamper-evident grievance redressal portal</text><text x="366" y="694" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">where complaints follow a server-enforced lifecycle and every…</text>
+          <text x="942" y="655" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9e8ec7">Updated 2026-10-29</text>
+          <text x="366" y="678" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">Real-time, offline desktop system monitor built with Python,</text><text x="366" y="694" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#b3a5d6">PySide6, and pyqtgraph.</text>
           <circle cx="371" cy="713" r="4" fill="#7dd3fc"/>
           <text x="382" y="717" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#ede9fe">Python</text>
           <text x="530" y="717" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">★ 0</text>

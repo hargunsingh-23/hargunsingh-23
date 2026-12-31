@@ -87,6 +87,16 @@ def main() -> None:
         f"followers={user['followers']} contribs={total_contribs} repos={len(repos)}"
     )
 
+    lc_path = DATA / "leetcode.json"
+    if lc_path.exists():
+        lc_raw = json.loads(lc_path.read_text(encoding="utf-8"))
+        lc_ac = (lc_raw.get("matchedUser") or {}).get("submitStats", {}).get("acSubmissionNum", [])
+        lc_total = next((int(x["count"]) for x in lc_ac if x["difficulty"] == "All"), 0)
+        lc_svg = (ASSETS / "leetcode.svg").read_text(encoding="utf-8")
+        if f">{lc_total}</text>" not in lc_svg:
+            fail(f"leetcode.svg missing exact solved count {lc_total}")
+        print(f"OK  leetcode accuracy    solved={lc_total}")
+
     # README image existence check
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     imgs = re.findall(r'<img\s+[^>]*src="([^"]+)"', readme)

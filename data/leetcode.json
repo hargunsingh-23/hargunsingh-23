@@ -1,0 +1,56 @@
+{
+  "matchedUser": {
+    "username": "hargunsingh-23",
+    "profile": {
+      "ranking": 5000001,
+      "reputation": 0,
+      "realName": "hargunsingh-23"
+    },
+    "submitStats": {
+      "acSubmissionNum": [
+        {
+          "difficulty": "All",
+          "count": 0,
+          "submissions": 0
+        },
+        {
+          "difficulty": "Easy",
+          "count": 0,
+          "submissions": 0
+        },
+        {
+          "difficulty": "Medium",
+          "count": 0,
+          "submissions": 0
+        },
+        {
+          "difficulty": "Hard",
+          "count": 0,
+          "submissions": 0
+        }
+      ]
+    },
+    "userCalendar": {
+      "streak": 0,
+      "totalActiveDays": 0
+    }
+  },
+  "allQuestionsCount": [
+    {
+      "difficulty": "All",
+      "count": 4157
+    },
+    {
+      "difficulty": "Easy",
+      "count": 983
+    },
+    {
+      "difficulty": "Medium",
+      "count": 2168
+    },
+    {
+      "difficulty": "Hard",
+      "count": 1006
+    }
+  ]
+}

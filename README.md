@@ -5,6 +5,7 @@
 <br />
 
 [![GitHub](https://img.shields.io/badge/GitHub-hargunsingh--23-c4b5fd?style=for-the-badge&logo=github&logoColor=19112c)](https://github.com/hargunsingh-23)
+[![LeetCode](https://img.shields.io/badge/LeetCode-hargunsingh--23-a78bfa?style=for-the-badge&logo=leetcode&logoColor=19112c)](https://leetcode.com/u/hargunsingh-23/)
 
 <br />
 
@@ -17,6 +18,12 @@
 <img src="assets/header-stats.svg" width="100%" alt="GitHub Stats section header" />
 
 <img src="assets/stats.svg" width="100%" alt="GitHub stats, 30-day charts, language bytes and stars for Hargun Singh" />
+
+<img src="assets/divider.svg" width="100%" alt="Divider" />
+
+<img src="assets/header-leetcode.svg" width="100%" alt="LeetCode Stats section header" />
+
+<img src="assets/leetcode.svg" width="100%" alt="LeetCode stats for Hargun Singh" />
 
 <br />
 
