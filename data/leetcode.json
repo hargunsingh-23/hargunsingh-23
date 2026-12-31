@@ -10,13 +10,13 @@
       "acSubmissionNum": [
         {
           "difficulty": "All",
-          "count": 0,
-          "submissions": 0
+          "count": 1,
+          "submissions": 3
         },
         {
           "difficulty": "Easy",
-          "count": 0,
-          "submissions": 0
+          "count": 1,
+          "submissions": 3
         },
         {
           "difficulty": "Medium",
@@ -31,8 +31,8 @@
       ]
     },
     "userCalendar": {
-      "streak": 0,
-      "totalActiveDays": 0
+      "streak": 1,
+      "totalActiveDays": 1
     }
   },
   "allQuestionsCount": [
