@@ -6,6 +6,7 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-hargunsingh--23-c4b5fd?style=for-the-badge&logo=github&logoColor=19112c)](https://github.com/hargunsingh-23)
 [![LeetCode](https://img.shields.io/badge/LeetCode-hargunsingh--23-a78bfa?style=for-the-badge&logo=leetcode&logoColor=19112c)](https://leetcode.com/u/hargunsingh-23/)
+[![GeeksforGeeks](https://img.shields.io/badge/GeeksforGeeks-singhharaotf-8b5cf6?style=for-the-badge&logo=geeksforgeeks&logoColor=19112c)](https://www.geeksforgeeks.org/profile/singhharaotf)
 
 <br />
 
@@ -24,6 +25,12 @@
 <img src="assets/header-leetcode.svg" width="100%" alt="LeetCode Stats section header" />
 
 <img src="assets/leetcode.svg" width="100%" alt="LeetCode stats for Hargun Singh" />
+
+<img src="assets/divider.svg" width="100%" alt="Divider" />
+
+<img src="assets/header-gfg.svg" width="100%" alt="GeeksforGeeks Stats section header" />
+
+<img src="assets/gfg.svg" width="100%" alt="GeeksforGeeks stats for Hargun Singh" />
 
 <br />
 
