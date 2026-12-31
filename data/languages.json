@@ -1,8 +1,8 @@
 {
-  "astrolabe": {
+  "hargunsingh-23/astrolabe": {
     "Dart": 9145
   },
-  "drone-show-studio": {
+  "hargunsingh-23/drone-show-studio": {
     "TypeScript": 284168,
     "Python": 91390,
     "CSS": 2403,
@@ -10,10 +10,13 @@
     "JavaScript": 83,
     "Procfile": 20
   },
-  "Eye-of-Agamotto": {
+  "hargunsingh-23/Eye-of-Agamotto": {
     "Python": 57051
   },
-  "vishanti-ledger": {
+  "hargunsingh-23/hargunsingh-23": {
+    "Python": 56654
+  },
+  "hargunsingh-23/vishanti-ledger": {
     "Python": 7253
   },
   "ML-LIT/crop_yield": {
