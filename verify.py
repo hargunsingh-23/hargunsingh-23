@@ -111,6 +111,15 @@ def main() -> None:
             fail(f"gfg.svg missing exact solved count {gfg_total}")
         print(f"OK  gfg accuracy         solved={gfg_total}")
 
+    cf_path = DATA / "codeforces.json"
+    if cf_path.exists():
+        cf_raw = json.loads(cf_path.read_text(encoding="utf-8"))
+        cf_solved = int(cf_raw.get("solved", 0) or 0)
+        cf_svg = (ASSETS / "codeforces.svg").read_text(encoding="utf-8")
+        if f">{cf_solved}</text>" not in cf_svg:
+            fail(f"codeforces.svg missing exact solved count {cf_solved}")
+        print(f"OK  codeforces accuracy  solved={cf_solved}")
+
     # README image existence check
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     imgs = re.findall(r'<img\s+[^>]*src="([^"]+)"', readme)
