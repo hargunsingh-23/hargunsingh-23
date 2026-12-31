@@ -10,13 +10,13 @@
       "acSubmissionNum": [
         {
           "difficulty": "All",
-          "count": 1,
-          "submissions": 3
+          "count": 3,
+          "submissions": 5
         },
         {
           "difficulty": "Easy",
-          "count": 1,
-          "submissions": 3
+          "count": 3,
+          "submissions": 5
         },
         {
           "difficulty": "Medium",
