@@ -55,8 +55,8 @@
     <!-- Ring card -->
     <rect x="32" y="34" width="210" height="202" rx="16" fill="#1b1331" fill-opacity="0.86" stroke="#44346b" stroke-width="1"/>
     <circle cx="136" cy="138" r="66" fill="none" stroke="#44346b" stroke-width="14"/>
-    <circle class="lc-ring" cx="136" cy="138" r="66" fill="none" stroke="#7dd3fc" stroke-width="14" stroke-linecap="round" stroke-dasharray="0.30 414.69" transform="rotate(-90 136 138)" filter="url(#glow-lc)"/>
-    <text x="136" y="140" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#f5f3ff" filter="url(#glow-lc)">3</text>
+    <circle class="lc-ring" cx="136" cy="138" r="66" fill="none" stroke="#7dd3fc" stroke-width="14" stroke-linecap="round" stroke-dasharray="0.60 414.69" transform="rotate(-90 136 138)" filter="url(#glow-lc)"/>
+    <text x="136" y="140" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#f5f3ff" filter="url(#glow-lc)">6</text>
     <text x="136" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#b3a5d6">/ 4157 solved</text>
     <text x="136" y="224" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.2" fill="#9e8ec7">@hargunsingh-23</text>
 
@@ -65,14 +65,14 @@
     <text x="278" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.6" fill="#9e8ec7">SOLVED BY DIFFICULTY</text>
     
         <text x="278" y="70" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#ede9fe">EASY</text>
-        <text x="638" y="70" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">3 / 983</text>
+        <text x="638" y="70" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">4 / 983</text>
         <rect x="278" y="82" width="360" height="10" rx="5" fill="#44346b" fill-opacity="0.7"/>
-        <rect class="lc-bar" x="278" y="82" width="1.10" height="10" rx="5" fill="#7dd3fc"/>
+        <rect class="lc-bar" x="278" y="82" width="1.46" height="10" rx="5" fill="#7dd3fc"/>
         
         <text x="278" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#ede9fe">MEDIUM</text>
-        <text x="638" y="128" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">0 / 2168</text>
+        <text x="638" y="128" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">2 / 2168</text>
         <rect x="278" y="140" width="360" height="10" rx="5" fill="#44346b" fill-opacity="0.7"/>
-        
+        <rect class="lc-bar" x="278" y="140" width="0.33" height="10" rx="5" fill="#fcd34d"/>
         
         <text x="278" y="186" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#ede9fe">HARD</text>
         <text x="638" y="186" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#b3a5d6">0 / 1006</text>
@@ -84,11 +84,11 @@
     
         <rect x="682" y="40" width="274" height="54" rx="12" fill="#1b1331" fill-opacity="0.88" stroke="#44346b" stroke-width="1"/>
         <text x="700" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#b3a5d6">STREAK</text>
-        <text x="700" y="83" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#7dd3fc">1d</text>
+        <text x="700" y="83" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#7dd3fc">2d</text>
         
         <rect x="682" y="106" width="274" height="54" rx="12" fill="#1b1331" fill-opacity="0.88" stroke="#44346b" stroke-width="1"/>
         <text x="700" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#b3a5d6">ACTIVE DAYS</text>
-        <text x="700" y="149" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#fcd34d">1</text>
+        <text x="700" y="149" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#fcd34d">2</text>
         
         <rect x="682" y="172" width="274" height="54" rx="12" fill="#1b1331" fill-opacity="0.88" stroke="#44346b" stroke-width="1"/>
         <text x="700" y="194" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#b3a5d6">GLOBAL RANK</text>
