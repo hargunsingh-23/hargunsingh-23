@@ -102,11 +102,11 @@
     "watchers": 0,
     "default_branch": "main",
     "permissions": {
-      "admin": true,
-      "maintain": true,
-      "push": true,
-      "triage": true,
-      "pull": true
+      "admin": false,
+      "maintain": false,
+      "push": false,
+      "triage": false,
+      "pull": false
     },
     "custom_properties": {}
   },
@@ -213,11 +213,11 @@
     "watchers": 0,
     "default_branch": "main",
     "permissions": {
-      "admin": true,
-      "maintain": true,
-      "push": true,
-      "triage": true,
-      "pull": true
+      "admin": false,
+      "maintain": false,
+      "push": false,
+      "triage": false,
+      "pull": false
     },
     "custom_properties": {}
   }
